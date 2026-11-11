@@ -96,7 +96,7 @@ function NFCDisplayShowcase() {
 
 export function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-[var(--background)]">
+    <section className="relative isolate flex items-center overflow-hidden bg-[var(--background)]">
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -108,7 +108,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#c9a86a]/10 blur-[120px]"
       />
 
-      <div className="container-custom grid min-w-0 items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
+      <div className="container-custom grid min-w-0 items-center gap-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:py-16">
         {/* Left: Hero content */}
         <div className="min-w-0 max-w-2xl">
           <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[var(--border-strong)] px-4 py-2">
@@ -121,7 +121,7 @@ export function HeroSection() {
 
           <h1 className="hero-title text-[var(--foreground)]">
             One tap.
-            <span className="block text-gradient-gold">
+            <span className="heading-highlight text-gradient-gold">
               More possibilities.
             </span>
           </h1>

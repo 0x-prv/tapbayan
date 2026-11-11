@@ -40,13 +40,13 @@ function ProductVisual() {
   return (
     <div className="relative min-w-0">
       <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#0a211a] shadow-[0_25px_70px_rgba(0,0,0,0.12)]">
-        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[5/4] lg:aspect-[4/5]">
+        <div className="relative h-[clamp(300px,82vw,380px)] max-h-[380px] w-full overflow-hidden sm:aspect-[16/10] sm:h-auto sm:max-h-[440px] lg:aspect-[5/4] lg:max-h-[520px]">
           <Image
             src="/images/products/tapbayan-product-showcase.png"
             alt="Tapbayan premium NFC acrylic tabletop display with emerald and gold branding"
             fill
             sizes="(max-width: 1023px) 100vw, 50vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_55%]"
           />
 
           <div
@@ -90,7 +90,7 @@ export function ProductShowcase() {
       className="section-padding bg-[var(--background)]"
     >
       <div className="container-custom">
-        <div className="grid min-w-0 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Product image */}
           <ProductVisual />
 
@@ -105,7 +105,7 @@ export function ProductShowcase() {
               className="section-heading text-[var(--foreground)]"
             >
               Make every
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 customer interaction count.
               </span>
             </h2>

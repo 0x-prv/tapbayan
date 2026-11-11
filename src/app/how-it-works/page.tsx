@@ -109,11 +109,6 @@ export default function HowItWorksPage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-[var(--gold)]/5 blur-3xl"
-        />
-
         <div className="container-custom relative page-hero-inner">
           <div className="mx-auto max-w-4xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
@@ -122,7 +117,7 @@ export default function HowItWorksPage() {
 
             <h1 className="page-hero-title mt-6 text-[var(--foreground)]">
               One tap.
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 Smarter connections.
               </span>
             </h1>
@@ -165,7 +160,7 @@ export default function HowItWorksPage() {
               The Process
             </p>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[var(--foreground)] sm:text-5xl">
+            <h2 className="section-heading mt-4 text-[var(--foreground)]">
               Three simple steps.
             </h2>
 
@@ -175,7 +170,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {steps.map((step) => (
               <article
                 key={step.number}
@@ -206,9 +201,9 @@ export default function HowItWorksPage() {
               The Tapbayan Experience
             </p>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[var(--foreground)] sm:text-5xl">
+            <h2 className="section-heading mt-4 text-[var(--foreground)]">
               Physical products.
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 Digital possibilities.
               </span>
             </h2>
@@ -309,7 +304,7 @@ export default function HowItWorksPage() {
               Where Can It Lead?
             </p>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[var(--foreground)] sm:text-5xl">
+            <h2 className="section-heading mt-4 text-[var(--foreground)]">
               One tap. Many possibilities.
             </h2>
 
@@ -319,7 +314,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {destinations.map((destination) => (
               <article
                 key={destination.number}
@@ -357,7 +352,7 @@ export default function HowItWorksPage() {
               Ready to Connect?
             </p>
 
-            <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-[var(--foreground)] sm:text-5xl">
+            <h2 className="section-heading mt-5 text-[var(--foreground)]">
               Make every tap count.
             </h2>
 

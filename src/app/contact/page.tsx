@@ -17,15 +17,10 @@ export default function ContactPage() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-0 h-96 w-96 rounded-full bg-[var(--gold)]/5 blur-[100px]"
-        />
-
         <div className="container-custom relative page-hero-inner">
           <nav
             aria-label="Breadcrumb"
-            className="mb-10 flex items-center gap-3 text-xs text-[var(--muted)]"
+            className="page-hero-breadcrumb flex items-center gap-3 text-xs text-[var(--muted)]"
           >
             <Link
               href="/"
@@ -51,7 +46,7 @@ export default function ContactPage() {
 
             <h1 className="page-hero-title text-[var(--foreground)]">
               Let&apos;s create
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 smarter connections.
               </span>
             </h1>
@@ -121,7 +116,7 @@ export default function ContactPage() {
 
             <h2 className="section-heading text-[var(--foreground)]">
               Have questions?
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 We&apos;re here to discuss.
               </span>
             </h2>

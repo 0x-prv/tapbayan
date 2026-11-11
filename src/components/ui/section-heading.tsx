@@ -42,12 +42,12 @@ export function SectionHeading({
         </p>
       )}
 
-      <Heading className="text-3xl font-semibold leading-[1.12] tracking-[-0.045em] text-[var(--foreground)] sm:text-4xl lg:text-5xl">
+      <Heading className="section-heading text-[var(--foreground)]">
         {title}
 
         {highlight && (
           <>
-            <span className="block text-gradient-gold">
+            <span className="heading-highlight text-gradient-gold">
               {highlight}
             </span>
           </>

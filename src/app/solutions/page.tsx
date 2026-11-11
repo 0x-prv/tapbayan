@@ -19,16 +19,11 @@ export default function SolutionsPage() {
         aria-labelledby="solutions-heading"
         className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-0 h-96 w-96 rounded-full bg-[var(--gold)]/5 blur-[100px]"
-        />
-
         <div className="container-custom relative page-hero-inner">
           <div className="max-w-4xl">
             <nav
               aria-label="Breadcrumb"
-              className="mb-10 flex items-center gap-3 text-xs text-[var(--muted)]"
+              className="page-hero-breadcrumb flex items-center gap-3 text-xs text-[var(--muted)]"
             >
               <Link
                 href="/"
@@ -56,7 +51,7 @@ export default function SolutionsPage() {
               className="page-hero-title text-[var(--foreground)]"
             >
               Every business deserves
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 a smarter connection.
               </span>
             </h1>
@@ -105,7 +100,7 @@ export default function SolutionsPage() {
               className="section-heading text-[var(--foreground)]"
             >
               Built around
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 your customers.
               </span>
             </h2>
@@ -135,7 +130,7 @@ export default function SolutionsPage() {
         className="section-padding border-t border-[var(--border)] bg-[var(--background)]"
       >
         <div className="container-custom">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-20">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
             <div>
               <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
                 Flexible NFC Destinations
@@ -146,7 +141,7 @@ export default function SolutionsPage() {
                 className="section-heading text-[var(--foreground)]"
               >
                 One tap.
-                <span className="block text-gradient-gold">
+                <span className="heading-highlight text-gradient-gold">
                   Your destination.
                 </span>
               </h2>
@@ -224,7 +219,7 @@ export default function SolutionsPage() {
 
             <h2 className="section-heading text-[var(--foreground)]">
               Have a different
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 business in mind?
               </span>
             </h2>

@@ -24,16 +24,11 @@ export default function ProductsPage() {
         aria-labelledby="products-heading"
         className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[var(--gold)]/5 blur-[100px]"
-        />
-
         <div className="container-custom relative page-hero-inner">
           <div className="max-w-3xl">
             <nav
               aria-label="Breadcrumb"
-              className="mb-10 flex items-center gap-3 text-xs text-[var(--muted)]"
+              className="page-hero-breadcrumb flex items-center gap-3 text-xs text-[var(--muted)]"
             >
               <Link
                 href="/"
@@ -58,7 +53,7 @@ export default function ProductsPage() {
               className="page-hero-title text-[var(--foreground)]"
             >
               Smart products.
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 Meaningful connections.
               </span>
             </h1>
@@ -103,7 +98,7 @@ export default function ProductsPage() {
                 className="section-heading text-[var(--foreground)]"
               >
                 Explore Our
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 NFC Solutions
                 </span>
               </h2>
@@ -155,7 +150,7 @@ export default function ProductsPage() {
 
             <h2 className="section-heading text-[var(--foreground)]">
               Let&apos;s create something
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 for your business.
               </span>
             </h2>

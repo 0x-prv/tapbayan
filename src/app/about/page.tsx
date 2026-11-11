@@ -57,16 +57,11 @@ export default function AboutPage() {
         aria-labelledby="about-heading"
         className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-0 h-96 w-96 rounded-full bg-[var(--gold)]/5 blur-[100px]"
-        />
-
         <div className="container-custom relative page-hero-inner">
           <div className="max-w-4xl">
             <nav
               aria-label="Breadcrumb"
-              className="mb-10 flex items-center gap-3 text-xs text-[var(--muted)]"
+              className="page-hero-breadcrumb flex items-center gap-3 text-xs text-[var(--muted)]"
             >
               <Link
                 href="/"
@@ -94,7 +89,7 @@ export default function AboutPage() {
               className="page-hero-title text-[var(--foreground)]"
             >
               Built for a world
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 that connects.
               </span>
             </h1>
@@ -127,7 +122,7 @@ export default function AboutPage() {
                 className="section-heading text-[var(--foreground)]"
               >
                 Small interactions.
-                <span className="block text-gradient-gold">
+                <span className="heading-highlight text-gradient-gold">
                   Bigger possibilities.
                 </span>
               </h2>
@@ -199,7 +194,7 @@ export default function AboutPage() {
               className="section-heading text-[var(--foreground)]"
             >
               Technology with
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 a purpose.
               </span>
             </h2>
@@ -259,7 +254,7 @@ export default function AboutPage() {
               className="section-heading text-[var(--foreground)]"
             >
               Simple principles.
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 Thoughtful solutions.
               </span>
             </h2>
@@ -298,7 +293,7 @@ export default function AboutPage() {
 
             <h2 className="section-heading text-[var(--foreground)]">
               Let&apos;s explore
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 what&apos;s possible.
               </span>
             </h2>

@@ -15,7 +15,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
       className="section-padding border-t border-[var(--border)] bg-[var(--background)]"
     >
       <div className="container-custom">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
           {/* Product overview */}
           <div>
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
@@ -27,7 +27,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               className="section-heading text-[var(--foreground)]"
             >
               Designed for
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 smarter connections.
               </span>
             </h2>
@@ -95,7 +95,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
         </div>
 
         {/* Business applications */}
-        <div className="mt-20 border-t border-[var(--border)] pt-14">
+        <div className="mt-16 border-t border-[var(--border)] pt-12">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
@@ -132,7 +132,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
         </div>
 
         {/* Product availability */}
-        <div className="mt-16 rounded-card border border-[var(--border-strong)] bg-[var(--surface)] p-7 sm:p-10">
+        <div className="mt-12 rounded-card border border-[var(--border-strong)] bg-[var(--surface)] p-7 sm:p-10">
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--gold)]">

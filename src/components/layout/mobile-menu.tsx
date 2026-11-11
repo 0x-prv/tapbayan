@@ -80,54 +80,58 @@ export function MobileMenu() {
 
   return (
     <div className="relative lg:hidden">
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-label={isOpen ? "Close menu" : "Open menu"}
-        aria-expanded={isOpen}
-        aria-controls={menuId}
-        onClick={() => setIsOpen((previous) => !previous)}
-        className="
-          relative z-50 flex h-11 w-11
-          items-center justify-center rounded-control
-          border border-[var(--border)]
-          bg-[var(--surface)]
-          text-[var(--foreground)]
-          transition-colors
-          hover:border-[var(--border-strong)]
-        "
-      >
-        <span className="relative block h-5 w-5">
-          <span
-            className={`
-              absolute left-0 top-1 h-[2px] w-5
-              rounded-full bg-current
-              transition-all duration-300
-              ${isOpen
-                ? "top-[9px] rotate-45"
-                : ""}
-            `}
-          />
-          <span
-            className={`
-              absolute left-0 top-[9px] h-[2px] w-5
-              rounded-full bg-current
-              transition-all duration-300
-              ${isOpen ? "opacity-0" : ""}
-            `}
-          />
-          <span
-            className={`
-              absolute left-0 top-[17px] h-[2px] w-5
-              rounded-full bg-current
-              transition-all duration-300
-              ${isOpen
-                ? "top-[9px] -rotate-45"
-                : ""}
-            `}
-          />
-        </span>
-      </button>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls={menuId}
+          onClick={() => setIsOpen((previous) => !previous)}
+          className="
+            relative z-50 flex h-11 w-11
+            items-center justify-center rounded-control
+            border border-[var(--border)]
+            bg-[var(--surface)]
+            text-[var(--foreground)]
+            transition-colors
+            hover:border-[var(--border-strong)]
+          "
+        >
+          <span className="relative block h-5 w-5">
+            <span
+              className={`
+                absolute left-0 top-1 h-[2px] w-5
+                rounded-full bg-current
+                transition-all duration-300
+                ${isOpen
+                  ? "top-[9px] rotate-45"
+                  : ""}
+              `}
+            />
+            <span
+              className={`
+                absolute left-0 top-[9px] h-[2px] w-5
+                rounded-full bg-current
+                transition-all duration-300
+                ${isOpen ? "opacity-0" : ""}
+              `}
+            />
+            <span
+              className={`
+                absolute left-0 top-[17px] h-[2px] w-5
+                rounded-full bg-current
+                transition-all duration-300
+                ${isOpen
+                  ? "top-[9px] -rotate-45"
+                  : ""}
+              `}
+            />
+          </span>
+        </button>
+      </div>
 
       {isOpen && (
         <div
@@ -183,18 +187,6 @@ export function MobileMenu() {
                 </Link>
               );
             })}
-          </div>
-
-          <div
-            className="
-              mt-6 flex items-center justify-between
-              border-t border-[var(--border)] pt-6
-            "
-          >
-            <span className="text-sm text-[var(--muted)]">
-              Appearance
-            </span>
-            <ThemeToggle />
           </div>
 
           <Link

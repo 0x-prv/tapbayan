@@ -85,7 +85,7 @@ export function HowItWorksPreview() {
             className="section-heading text-[var(--foreground)]"
           >
             Three steps.
-            <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
               One seamless experience.
             </span>
           </h2>
@@ -96,7 +96,7 @@ export function HowItWorksPreview() {
           </p>
         </div>
 
-        <div className="relative mt-16 grid gap-6 md:grid-cols-3">
+        <div className="relative mt-12 grid gap-6 md:grid-cols-3">
           <div
             aria-hidden="true"
             className="absolute left-[16%] right-[16%] top-14 hidden border-t border-dashed border-[var(--border-strong)] md:block"

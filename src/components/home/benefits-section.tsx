@@ -83,7 +83,7 @@ export function BenefitsSection() {
             className="section-heading text-[var(--foreground)]"
           >
             Small tap.
-            <span className="block text-gradient-gold">
+            <span className="heading-highlight text-gradient-gold">
               Big opportunities.
             </span>
           </h2>
@@ -94,7 +94,7 @@ export function BenefitsSection() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-16">
+        <div className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-14">
           {benefits.map((benefit) => (
             <article
               key={benefit.number}
@@ -110,7 +110,7 @@ export function BenefitsSection() {
                 </span>
               </div>
 
-              <h3 className="mt-10 text-xl font-semibold tracking-[-0.035em] text-[var(--foreground)]">
+              <h3 className="mt-8 text-xl font-semibold tracking-[-0.035em] text-[var(--foreground)]">
                 {benefit.title}
               </h3>
 

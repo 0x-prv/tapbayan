@@ -96,7 +96,7 @@ export function SolutionsPreview() {
               className="section-heading text-[var(--foreground)]"
             >
               Smart solutions for
-              <span className="block text-gradient-gold">
+              <span className="heading-highlight text-gradient-gold">
                 every business.
               </span>
             </h2>
@@ -117,7 +117,7 @@ export function SolutionsPreview() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {solutions.map((solution) => (
             <article
               key={solution.number}
