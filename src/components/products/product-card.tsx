@@ -1,0 +1,117 @@
+﻿import Image from "next/image";
+import Link from "next/link";
+
+import type { Product } from "@/data/products";
+
+type ProductCardProps = {
+  product: Product;
+};
+
+export function ProductCard({ product }: ProductCardProps) {
+  const isComingSoon = product.availability === "coming-soon";
+
+  return (
+    <article className="hover-lift group flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#09251b]">
+        {product.image ? (
+          <Image
+            src={product.image}
+            alt={`${product.name} concept mockup`}
+            fill
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#174636,#071a15)] p-8 text-center">
+            <span className="text-2xl font-semibold tracking-tight text-[#e2c994]">
+              Tapbayan
+            </span>
+          </div>
+        )}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/30 via-transparent to-transparent"
+        />
+
+        <span className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#e2c994]">
+          {isComingSoon ? "Coming Soon" : "Custom Inquiry"}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
+          {product.category}
+        </p>
+
+        <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[var(--foreground)]">
+          {product.name}
+        </h3>
+
+        <p className="mt-3 text-sm font-medium text-[var(--foreground)]">
+          {product.tagline}
+        </p>
+
+        <p className="mt-4 line-clamp-3 text-sm leading-7 text-[var(--muted)]">
+          {product.description}
+        </p>
+
+        <ul className="mt-7 space-y-3 border-t border-[var(--border)] pt-6">
+          {product.features.slice(0, 3).map((feature) => (
+            <li
+              key={feature.title}
+              className="flex items-start gap-3 text-sm text-[var(--muted)]"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold)]"
+              >
+                <path
+                  d="m5 12 4 4L19 6"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              <span>{feature.title}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-8">
+          <Link
+            href={
+              isComingSoon
+                ? "/contact"
+                : `/contact?product=${encodeURIComponent(product.id)}`
+            }
+            className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+          >
+            {isComingSoon
+              ? "Ask About This Product"
+              : "Request a Quote"}
+
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-4 w-4"
+            >
+              <path
+                d="M5 12h14m-6-6 6 6-6 6"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
