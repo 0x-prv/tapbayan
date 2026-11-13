@@ -63,7 +63,7 @@ function NFCDisplayShowcase() {
   const { t } = useLanguage();
 
   return (
-    <div className="relative min-w-0 lg:w-[88%] lg:justify-self-end">
+    <div className="relative min-w-0 lg:w-full">
       {/* Background glow */}
       <div
         aria-hidden="true"
@@ -81,7 +81,7 @@ function NFCDisplayShowcase() {
             )}
             fill
             priority
-            sizes="(max-width: 1023px) 100vw, 50vw"
+            sizes="(max-width: 1023px) 100vw, 45vw"
             className="object-cover object-center"
           />
 
@@ -133,7 +133,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#c9a86a]/10 blur-[120px]"
       />
 
-      <div className="container-custom grid min-w-0 items-center gap-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-[3fr_2fr] lg:gap-14 lg:py-16">
+      <div className="container-custom hero-container grid min-w-0 items-center gap-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-[11fr_9fr] lg:gap-12 lg:py-16">
         {/* Left: Hero content */}
         <div className="hero-title-container min-w-0 max-w-2xl">
           <h1 className="hero-title text-[var(--foreground)]">

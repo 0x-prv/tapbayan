@@ -287,6 +287,12 @@ video {
 
 }
 
+@media (min-width: 1024px) {
+  .hero-container {
+    width: min(100% - 4rem, 1440px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
