@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LocalizedContent } from "@/components/layout/localized-content";
 
 export const metadata: Metadata = {
   title: "How It Works",
@@ -106,7 +107,7 @@ function ArrowIcon() {
 
 export default function HowItWorksPage() {
   return (
-    <>
+    <LocalizedContent><>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]">
         <div className="container-custom relative page-hero-inner">
@@ -381,6 +382,6 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
-    </>
+    </></LocalizedContent>
   );
 }

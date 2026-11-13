@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { solutions } from "@/data/solutions";
 import { SolutionCard } from "@/components/solutions/solution-card";
+import { LocalizedContent } from "@/components/layout/localized-content";
 
 export const metadata: Metadata = {
   title: "Business Solutions",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function SolutionsPage() {
   return (
-    <>
+    <LocalizedContent><>
       {/* Page hero */}
       <section
         aria-labelledby="solutions-heading"
@@ -240,6 +241,6 @@ export default function SolutionsPage() {
           </div>
         </div>
       </section>
-    </>
+    </></LocalizedContent>
   );
 }

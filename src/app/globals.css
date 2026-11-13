@@ -69,7 +69,7 @@
   --color-gold: var(--gold);
 
   --font-sans: var(--font-dm-sans), Arial, Helvetica, sans-serif;
-  --font-display: var(--font-manrope), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-barlow-condensed), Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -99,9 +99,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
+  font-family: var(--font-barlow-condensed), Arial, Helvetica, sans-serif;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: 0.01em;
   line-height: 1.15;
   text-transform: uppercase;
 }
@@ -165,23 +165,29 @@ video {
 }
 
 .page-hero-title {
-  font-size: clamp(2.15rem, 4.2vw, 4rem);
+  font-size: clamp(2rem, 4.2vw, 4rem);
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.01em;
   line-height: 1.1;
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  font-size: clamp(1.75rem, 10vw, 4.25rem);
+  font-size: clamp(1.75rem, 10cqi, 4.25rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: 0.01em;
   line-height: 1.1;
+  white-space: nowrap;
+}
+
+.hero-title-container {
+  container-type: inline-size;
 }
 
 .cta-title {
   font-size: clamp(1.9rem, 3.8vw, 3.25rem);
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.01em;
   line-height: 1.14;
 }
 
@@ -216,9 +222,9 @@ video {
 }
 
 .section-heading {
-  font-size: clamp(1.75rem, 3vw, 2.8rem);
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.01em;
   line-height: 1.12;
   text-wrap: balance;
 }

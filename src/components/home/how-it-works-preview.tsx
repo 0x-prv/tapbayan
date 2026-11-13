@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/layout/language-provider";
 
 const steps = [
   {
@@ -69,6 +72,7 @@ function StepIconGraphic({ type }: { type: StepIcon }) {
 }
 
 export function HowItWorksPreview() {
+  const { t } = useLanguage();
   return (
     <section
       aria-labelledby="how-it-works-heading"
@@ -77,22 +81,21 @@ export function HowItWorksPreview() {
       <div className="container-custom">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-            Simple by Design
+            {t("Simple by Design", "Simple sa Disenyo")}
           </p>
 
           <h2
             id="how-it-works-heading"
             className="section-heading text-[var(--foreground)]"
           >
-            Three steps.
+            {t("Three steps.", "Tatlong hakbang.")}
               <span className="heading-highlight text-gradient-gold">
-              One seamless experience.
+              {t("One seamless experience.", "Isang tuloy-tuloy na karanasan.")}
             </span>
           </h2>
 
           <p className="body-muted mx-auto mt-6 max-w-2xl text-sm sm:text-base">
-            No complicated process. Just a simple tap that
-            connects customers with your business.
+            {t("No complicated process. Just a simple tap that connects customers with your business.", "Walang komplikadong proseso. Isang simpleng tap lang para kumonekta ang mga customer sa iyong negosyo.")}
           </p>
         </div>
 
@@ -112,15 +115,23 @@ export function HowItWorksPreview() {
               </div>
 
               <span className="mt-8 text-xs font-bold tracking-[0.22em] text-[var(--gold)]">
-                STEP {step.number}
+                {t("STEP", "HAKBANG")} {step.number}
               </span>
 
               <h3 className="mt-4 text-xl font-semibold tracking-[-0.035em] text-[var(--foreground)]">
-                {step.title}
+                {t(step.title, {
+                  "Tap the Display": "I-tap ang Display",
+                  "Open Your Business Page": "Buksan ang Business Page",
+                  "Make the Connection Count": "Gawing Mahalaga ang Koneksyon",
+                }[step.title])}
               </h3>
 
               <p className="mt-4 max-w-xs text-sm leading-7 text-[var(--muted)]">
-                {step.description}
+                {t(step.description, {
+                  "Customers hold their NFC-enabled smartphone near your Tapbayan display to begin.": "Ilapit ng mga customer ang NFC-enabled na smartphone sa iyong Tapbayan display para magsimula.",
+                  "Their phone opens your chosen digital destination, such as a review page, menu, or social profile.": "Bubuksan ng kanilang phone ang pinili mong digital destination, gaya ng review page, menu, o social profile.",
+                  "Customers can explore your services, leave a review, or take the next step with your business.": "Maaaring tingnan ng mga customer ang iyong serbisyo, mag-iwan ng review, o gawin ang susunod na hakbang kasama ang iyong negosyo.",
+                }[step.description])}
               </p>
 
               <span className="mt-8 rounded-full border border-[var(--border-strong)] px-4 py-2 text-[10px] font-bold tracking-[0.2em] text-[var(--gold)]">
@@ -132,16 +143,14 @@ export function HowItWorksPreview() {
 
         <div className="mt-12 flex flex-col items-center gap-5 text-center">
           <p className="max-w-xl text-xs leading-6 text-[var(--muted)]">
-            An NFC-compatible device is required. Some phones
-            may need to be unlocked or confirm the link before
-            opening it.
+            {t("An NFC-compatible device is required. Some phones may need to be unlocked or confirm the link before opening it.", "Kailangan ng NFC-compatible na device. Maaaring kailangang i-unlock ang ilang phone o kumpirmahin ang link bago ito buksan.")}
           </p>
 
           <Link
             href="/how-it-works"
             className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl border border-[var(--border-strong)] px-7 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)]"
           >
-            Learn How Tapbayan Works
+            {t("Learn How Tapbayan Works", "Alamin Kung Paano Gumagana ang Tapbayan")}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>

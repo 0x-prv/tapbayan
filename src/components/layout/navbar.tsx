@@ -9,9 +9,21 @@ import { mainNavigation, primaryCTA } from "@/data/navigation";
 
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
+import { LanguageSwitcher } from "./language-switcher";
+import { useLanguage } from "./language-provider";
+
+const tagalogLabels: Record<string, string> = {
+  "/": "Home",
+  "/products": "Mga Produkto",
+  "/solutions": "Mga Solusyon",
+  "/how-it-works": "Paano Gumagana",
+  "/about": "Tungkol sa Amin",
+  "/contact": "Kontakin Kami",
+};
 
 export function Navbar() {
   const pathname = usePathname();
+  const { language, t } = useLanguage();
 
   return (
     <header
@@ -25,25 +37,36 @@ export function Navbar() {
       <div
         className="
           container-custom flex h-[72px]
-          items-center justify-between gap-4
+          items-center justify-between gap-3
         "
       >
         <BrandLogo />
 
         <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-1 lg:flex"
+          aria-label={t(
+            "Main navigation",
+            "Pangunahing nabigasyon"
+          )}
+          className="hidden items-center gap-0.5 xl:flex"
         >
           {mainNavigation.map((item) => {
             const isActive = pathname === item.href;
+
+            const label =
+              language === "tl"
+                ? tagalogLabels[item.href] ?? item.label
+                : item.label;
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={
+                  isActive ? "page" : undefined
+                }
                 className={`
-                  relative rounded-lg px-3.5 py-2.5
+                  relative whitespace-nowrap
+                  rounded-lg px-2.5 py-2.5
                   text-[13px] font-semibold
                   transition-colors duration-200
                   ${
@@ -53,7 +76,7 @@ export function Navbar() {
                   }
                 `}
               >
-                {item.label}
+                {label}
 
                 {isActive && (
                   <span
@@ -69,15 +92,22 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div
+          className="
+            hidden shrink-0 items-center
+            gap-2 xl:flex
+          "
+        >
+          <LanguageSwitcher />
+
           <ThemeToggle />
 
           <Link
             href={primaryCTA.href}
             className="
               inline-flex min-h-11 items-center
-              justify-center rounded-xl
-              bg-[var(--gold)] px-5
+              justify-center whitespace-nowrap
+              rounded-xl bg-[var(--gold)] px-4
               text-[13px] font-bold
               text-[#071a15]
               transition-all duration-200
@@ -85,7 +115,7 @@ export function Navbar() {
               hover:shadow-[0_8px_24px_rgba(201,168,106,0.18)]
             "
           >
-            {primaryCTA.label}
+            {t(primaryCTA.label, "Magsimula Na")}
           </Link>
         </div>
 

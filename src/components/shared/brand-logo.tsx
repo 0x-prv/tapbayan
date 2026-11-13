@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "@/components/layout/theme-provider";
+import { useLanguage } from "@/components/layout/language-provider";
 
 type BrandLogoProps = {
   showTagline?: boolean;
@@ -14,6 +15,7 @@ export function BrandLogo({
   className = "",
 }: BrandLogoProps) {
   const { theme } = useTheme();
+  const { t } = useLanguage();
 
   const logoSrc =
     theme === "light"
@@ -28,17 +30,17 @@ export function BrandLogo({
     >
       <Image
         src={logoSrc}
-        alt="Tapbayan — Smart NFC Solutions"
+        alt={t("Tapbayan — Smart NFC Solutions", "Tapbayan — Matalinong NFC Solutions")}
         width={2048}
         height={768}
         priority={!showTagline}
         sizes="(max-width: 640px) 150px, 190px"
-        className="block h-auto w-[150px] max-w-full object-contain sm:w-[190px]"
+        className="block h-auto w-[150px] max-w-full object-contain max-[374px]:w-[120px] sm:w-[190px]"
       />
 
       {showTagline && (
         <span className="sr-only">
-          Smart NFC Solutions
+          {t("Smart NFC Solutions", "Matalinong NFC Solutions")}
         </span>
       )}
     </Link>

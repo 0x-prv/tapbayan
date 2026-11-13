@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/layout/language-provider";
 import type { Product } from "@/data/products";
 
 type ProductDetailsProps = {
@@ -7,7 +10,27 @@ type ProductDetailsProps = {
 };
 
 export function ProductDetails({ product }: ProductDetailsProps) {
+  const { t } = useLanguage();
   const isComingSoon = product.availability === "coming-soon";
+  const featureTranslations: Record<string, { title: string; description: string }> = {
+    "Custom Business Branding": {
+      title: "Custom na Branding ng Negosyo",
+      description: "I-personalize ang display gamit ang pangalan, logo, at visual identity ng iyong negosyo.",
+    },
+    "NFC Tap Experience": {
+      title: "NFC Tap Experience",
+      description: "Maaaring i-tap ng mga customer gamit ang compatible na NFC-enabled smartphone para buksan ang naka-configure mong digital destination.",
+    },
+    "Premium Tabletop Design": {
+      title: "Premium na Tabletop Design",
+      description: "Isang modernong acrylic display concept na may wooden base para sa counters, reception desks, at customer-facing tables.",
+    },
+    "Flexible Digital Destinations": {
+      title: "Flexible na Digital Destinations",
+      description: "I-configure ang NFC link para sa review page, digital menu, social media profile, booking page, o business landing page.",
+    },
+  };
+  const tagalogDescription = "Isang premium at customizable na acrylic tabletop NFC display concept para ma-access ng mga customer ang iyong digital menus, reviews, booking pages, social media profiles, at iba pang business destination sa isang simpleng tap.";
 
   return (
     <section
@@ -19,33 +42,30 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           {/* Product overview */}
           <div>
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-              Product Overview
+              {t("Product Overview", "Pangkalahatang-ideya ng Produkto")}
             </p>
 
             <h2
               id="product-details-heading"
               className="section-heading text-[var(--foreground)]"
             >
-              Designed for
+              {t("Designed for", "Dinisenyo para sa")}
               <span className="heading-highlight text-gradient-gold">
-                smarter connections.
+                {t("smarter connections.", "mas matalinong koneksyon.")}
               </span>
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-[var(--muted)]">
-              {product.description}
+              {t(product.description, tagalogDescription)}
             </p>
 
             <div className="mt-9 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
               <h3 className="text-lg font-semibold text-[var(--foreground)]">
-                Custom-Made for Your Brand
+                {t("Custom-Made for Your Brand", "Custom para sa Iyong Brand")}
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                Tell us about your business, preferred branding,
-                and the digital page you want customers to
-                access. We&apos;ll discuss the available
-                customization options with you.
+                {t("Tell us about your business, preferred branding, and the digital page you want customers to access. We'll discuss the available customization options with you.", "Ikuwento sa amin ang iyong negosyo, gustong branding, at digital page na gusto mong ma-access ng mga customer. Pag-uusapan natin ang available na customization options.")}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
@@ -58,7 +78,11 @@ export function ProductDetails({ product }: ProductDetailsProps) {
                     key={item}
                     className="rounded-full border border-[var(--border-strong)] px-3 py-2 text-xs text-[var(--muted)]"
                   >
-                    {item}
+                    {t(item, {
+                      "Business Branding": "Branding ng Negosyo",
+                      "NFC Integration": "NFC Integration",
+                      "Tabletop Presentation": "Tabletop Presentation",
+                    }[item] ?? item)}
                   </span>
                 ))}
               </div>
@@ -68,7 +92,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           {/* Product features */}
           <div>
             <h3 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--foreground)]">
-              Product Features
+              {t("Product Features", "Mga Feature ng Produkto")}
             </h3>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -82,11 +106,11 @@ export function ProductDetails({ product }: ProductDetailsProps) {
                   </span>
 
                   <h4 className="mt-5 text-base font-semibold text-[var(--foreground)]">
-                    {feature.title}
+                    {t(feature.title, featureTranslations[feature.title]?.title ?? feature.title)}
                   </h4>
 
                   <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                    {feature.description}
+                    {t(feature.description, featureTranslations[feature.title]?.description ?? feature.description)}
                   </p>
                 </article>
               ))}
@@ -99,16 +123,15 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-                Where It Works
+                {t("Where It Works", "Saan Ito Gumagana")}
               </p>
 
               <h3 className="mt-4 text-2xl font-semibold tracking-[-0.04em] text-[var(--foreground)] sm:text-3xl">
-                Made for customer-facing businesses.
+                {t("Made for customer-facing businesses.", "Ginawa para sa mga negosyong pinupuntahan ng customer.")}
               </h3>
 
               <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                Place your Tapbayan display where customers can
-                easily discover and interact with your business.
+                {t("Place your Tapbayan display where customers can easily discover and interact with your business.", "Ilagay ang iyong Tapbayan display kung saan madali itong makikita at magagamit ng mga customer.")}
               </p>
             </div>
 
@@ -124,7 +147,13 @@ export function ProductDetails({ product }: ProductDetailsProps) {
                   >
                     ✓
                   </span>
-                  {useCase}
+                  {t(useCase, {
+                    "Hotels & Staycations": "Mga Hotel at Staycation",
+                    "Cafes & Restaurants": "Mga Café at Restaurant",
+                    "Salons & Spas": "Mga Salon at Spa",
+                    "Retail Stores": "Mga Retail Store",
+                    "Reception Areas": "Mga Reception Area",
+                  }[useCase] ?? useCase)}
                 </li>
               ))}
             </ul>
@@ -137,18 +166,18 @@ export function ProductDetails({ product }: ProductDetailsProps) {
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--gold)]">
                 {isComingSoon
-                  ? "Product Inquiry"
-                  : "Custom Order Inquiry"}
+                  ? t("Product Inquiry", "Inquiry sa Produkto")
+                  : t("Custom Order Inquiry", "Inquiry para sa Custom na Order")}
               </p>
 
               <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[var(--foreground)]">
-                Interested in the {product.name}?
+                {t(`Interested in the ${product.name}?`, `Interesado sa ${product.name}?`)}
               </h3>
 
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                 {isComingSoon
-                  ? "Contact us to learn more about this upcoming product."
-                  : "Request details about customization, pricing, and product availability. Final specifications are subject to confirmation."}
+                  ? t("Contact us to learn more about this upcoming product.", "Kontakin kami para malaman ang higit pa tungkol sa paparating na produktong ito.")
+                  : t("Request details about customization, pricing, and product availability. Final specifications are subject to confirmation.", "Humingi ng detalye tungkol sa customization, pricing, at availability ng produkto. Kailangang kumpirmahin ang final specifications.")}
               </p>
             </div>
 
@@ -156,16 +185,14 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               href={`/contact?product=${encodeURIComponent(product.id)}`}
               className="inline-flex min-h-13 shrink-0 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
             >
-              {isComingSoon ? "Contact Us" : "Request a Quote"}
+              {isComingSoon ? t("Contact Us", "Kontakin Kami") : t("Request a Quote", "Humingi ng Quote")}
               <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
 
         <p className="mt-6 text-center text-xs leading-6 text-[var(--muted)]">
-          Product visuals are conceptual. Final materials,
-          dimensions, NFC performance, and customization options
-          are subject to prototype testing and confirmation.
+          {t("Product visuals are conceptual. Final materials, dimensions, NFC performance, and customization options are subject to prototype testing and confirmation.", "Conceptual ang product visuals. Kailangang kumpirmahin sa prototype testing ang final materials, dimensions, NFC performance, at customization options.")}
         </p>
       </div>
     </section>

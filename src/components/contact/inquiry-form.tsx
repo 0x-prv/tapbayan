@@ -3,6 +3,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLanguage } from "@/components/layout/language-provider";
 
 type InquiryFormData = {
   name: string;
@@ -36,6 +37,7 @@ const inputClass =
   "w-full min-h-12 rounded-control border border-[var(--border-strong)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] outline-none transition-colors focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/20 disabled:opacity-60";
 
 export function InquiryForm() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
 
   const product = searchParams.get("product") ?? "";
@@ -47,6 +49,14 @@ export function InquiryForm() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const isSubmitting = status === "submitting";
+  const localizedErrorMessage = t(errorMessage, {
+    "Unable to submit your inquiry. Please try again.": "Hindi maipadala ang iyong inquiry. Pakisubukan muli.",
+    "Something went wrong. Please try again.": "May nangyaring mali. Pakisubukan muli.",
+    "Invalid inquiry data.": "Hindi valid ang datos ng inquiry.",
+    "Please check your inquiry details and try again.": "Pakisuri ang mga detalye ng iyong inquiry at subukan muli.",
+    "Unable to send your inquiry. Please try again later.": "Hindi maipadala ang iyong inquiry. Pakisubukan muli mamaya.",
+    "Something went wrong. Please try again later.": "May nangyaring mali. Pakisubukan muli mamaya.",
+  }[errorMessage] ?? errorMessage);
 
   function updateField(
     field: keyof InquiryFormData,
@@ -137,12 +147,11 @@ export function InquiryForm() {
         </div>
 
         <h2 className="mt-6 text-2xl font-semibold text-[var(--foreground)]">
-          Inquiry Submitted
+          {t("Inquiry Submitted", "Naipadala ang Inquiry")}
         </h2>
 
         <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[var(--muted)]">
-          Your inquiry has been accepted by our submission
-          service. Thank you for your interest in Tapbayan.
+          {t("Your inquiry has been accepted by our submission service. Thank you for your interest in Tapbayan.", "Natanggap ng aming submission service ang iyong inquiry. Salamat sa iyong interes sa Tapbayan.")}
         </p>
 
         <button
@@ -153,7 +162,7 @@ export function InquiryForm() {
           }}
           className="mt-8 min-h-12 rounded-xl border border-[var(--border-strong)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--background-soft)]"
         >
-          Send Another Inquiry
+          {t("Send Another Inquiry", "Magpadala ng Isa Pang Inquiry")}
         </button>
       </div>
     );
@@ -171,7 +180,7 @@ export function InquiryForm() {
         className="absolute -left-[9999px] h-px w-px overflow-hidden"
       >
         <label htmlFor="inquiry-website">
-          Leave this field empty
+          {t("Leave this field empty", "Iwanang walang laman ang field na ito")}
         </label>
 
         <input
@@ -187,23 +196,22 @@ export function InquiryForm() {
 
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--gold)]">
-          Business Inquiry
+          {t("Business Inquiry", "Inquiry sa Negosyo")}
         </p>
 
         <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[var(--foreground)] sm:text-3xl">
-          Tell us about your business.
+          {t("Tell us about your business.", "Ikuwento sa amin ang iyong negosyo.")}
         </h2>
 
         <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-          Fill out the details below to discuss a custom
-          Tapbayan NFC solution.
+          {t("Fill out the details below to discuss a custom Tapbayan NFC solution.", "Punan ang mga detalye sa ibaba para mapag-usapan ang custom na Tapbayan NFC solution.")}
         </p>
       </div>
 
       {(product || solution) && (
         <div className="mb-7 rounded-xl border border-[var(--border-strong)] bg-[var(--background-soft)] p-4">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
-            Inquiry Reference
+            {t("Inquiry Reference", "Reference ng Inquiry")}
           </p>
 
           <p className="mt-2 break-words text-sm text-[var(--foreground)]">
@@ -218,7 +226,7 @@ export function InquiryForm() {
             htmlFor="inquiry-name"
             className="mb-2 block text-sm font-medium text-[var(--foreground)]"
           >
-            Full Name *
+            {t("Full Name *", "Buong Pangalan *")}
           </label>
 
           <input
@@ -234,7 +242,7 @@ export function InquiryForm() {
               updateField("name", event.target.value)
             }
             className={inputClass}
-            placeholder="Your full name"
+            placeholder={t("Your full name", "Iyong buong pangalan")}
           />
         </div>
 
@@ -243,7 +251,7 @@ export function InquiryForm() {
             htmlFor="inquiry-email"
             className="mb-2 block text-sm font-medium text-[var(--foreground)]"
           >
-            Email Address *
+            {t("Email Address *", "Email Address *")}
           </label>
 
           <input
@@ -268,7 +276,7 @@ export function InquiryForm() {
             htmlFor="inquiry-phone"
             className="mb-2 block text-sm font-medium text-[var(--foreground)]"
           >
-            Phone Number
+            {t("Phone Number", "Numero ng Telepono")}
           </label>
 
           <input
@@ -292,7 +300,7 @@ export function InquiryForm() {
             htmlFor="inquiry-business"
             className="mb-2 block text-sm font-medium text-[var(--foreground)]"
           >
-            Business Name *
+            {t("Business Name *", "Pangalan ng Negosyo *")}
           </label>
 
           <input
@@ -307,7 +315,7 @@ export function InquiryForm() {
               updateField("businessName", event.target.value)
             }
             className={inputClass}
-            placeholder="Your business name"
+            placeholder={t("Your business name", "Pangalan ng iyong negosyo")}
           />
         </div>
 
@@ -316,7 +324,7 @@ export function InquiryForm() {
             htmlFor="inquiry-type"
             className="mb-2 block text-sm font-medium text-[var(--foreground)]"
           >
-            Business Type *
+            {t("Business Type *", "Uri ng Negosyo *")}
           </label>
 
           <select
@@ -331,12 +339,18 @@ export function InquiryForm() {
             className={inputClass}
           >
             <option value="">
-              Select your business type
+              {t("Select your business type", "Piliin ang uri ng iyong negosyo")}
             </option>
 
             {businessTypes.map((type) => (
               <option key={type} value={type}>
-                {type}
+                {t(type, {
+                  "Hotel / Staycation": "Hotel / Staycation",
+                  "CafÃ© / Restaurant": "Café / Restaurant",
+                  "Salon / Spa": "Salon / Spa",
+                  "Retail / Local Shop": "Retail / Lokal na Tindahan",
+                  Other: "Iba pa",
+                }[type] ?? type)}
               </option>
             ))}
           </select>
@@ -347,7 +361,7 @@ export function InquiryForm() {
             htmlFor="inquiry-message"
             className="mb-2 block text-sm font-medium text-[var(--foreground)]"
           >
-            How Can We Help? *
+            {t("How Can We Help? *", "Paano Ka Namin Matutulungan? *")}
           </label>
 
           <textarea
@@ -363,7 +377,7 @@ export function InquiryForm() {
               updateField("message", event.target.value)
             }
             className={`${inputClass} resize-y`}
-            placeholder="Tell us about your business, preferred NFC destination, and customization requirements."
+            placeholder={t("Tell us about your business, preferred NFC destination, and customization requirements.", "Ikuwento ang iyong negosyo, gustong NFC destination, at mga pangangailangan sa customization.")}
           />
         </div>
       </div>
@@ -374,11 +388,11 @@ export function InquiryForm() {
           className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
         >
           <p className="text-sm font-medium text-red-400">
-            Submission Failed
+            {t("Submission Failed", "Hindi Naipadala")}
           </p>
 
           <p className="mt-2 text-sm leading-6 text-red-400">
-            {errorMessage}
+            {localizedErrorMessage}
           </p>
         </div>
       )}
@@ -389,8 +403,8 @@ export function InquiryForm() {
         className="mt-8 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting
-          ? "Submitting..."
-          : "Submit Business Inquiry"}
+          ? t("Submitting...", "Ipinapadala...")
+          : t("Submit Business Inquiry", "Ipadala ang Inquiry sa Negosyo")}
 
         {!isSubmitting && (
           <svg
@@ -411,9 +425,7 @@ export function InquiryForm() {
       </button>
 
       <p className="mt-5 text-xs leading-6 text-[var(--muted)]">
-        Your information will be used to respond to your
-        business inquiry. Please do not include passwords
-        or sensitive payment details.
+        {t("Your information will be used to respond to your business inquiry. Please do not include passwords or sensitive payment details.", "Gagamitin ang iyong impormasyon upang tumugon sa iyong inquiry sa negosyo. Huwag magsama ng password o sensitibong detalye ng bayad.")}
       </p>
     </form>
   );

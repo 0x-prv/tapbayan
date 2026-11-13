@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { InquiryForm } from "@/components/contact/inquiry-form";
 import { ContactDetails } from "@/components/contact/contact-details";
+import { LocalizedContent } from "@/components/layout/localized-content";
 
 export const metadata: Metadata = {
   title: "Contact Tapbayan | Request a Custom NFC Solution",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
+    <LocalizedContent><>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]">
         <div className="container-custom relative page-hero-inner">
@@ -200,6 +201,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </>
+    </></LocalizedContent>
   );
 }

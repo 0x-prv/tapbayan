@@ -1,4 +1,8 @@
 
+"use client";
+
+import { useLanguage } from "@/components/layout/language-provider";
+
 const benefits = [
   {
     number: "01",
@@ -67,6 +71,7 @@ function BenefitIcon({ type }: BenefitIconProps) {
 }
 
 export function BenefitsSection() {
+  const { t } = useLanguage();
   return (
     <section
       aria-labelledby="benefits-heading"
@@ -75,22 +80,21 @@ export function BenefitsSection() {
       <div className="container-custom">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-            Why Tapbayan
+            {t("Why Tapbayan", "Bakit Tapbayan")}
           </p>
 
           <h2
             id="benefits-heading"
             className="section-heading text-[var(--foreground)]"
           >
-            Small tap.
+            {t("Small tap.", "Maliit na tap.")}
             <span className="heading-highlight text-gradient-gold">
-              Big opportunities.
+              {t("Big opportunities.", "Malalaking oportunidad.")}
             </span>
           </h2>
 
           <p className="body-muted mx-auto mt-6 max-w-2xl text-sm sm:text-base">
-            Make it easier for customers to connect with your business,
-            discover what you offer, and share their experience.
+            {t("Make it easier for customers to connect with your business, discover what you offer, and share their experience.", "Gawing mas madali para sa mga customer ang kumonekta sa iyong negosyo, malaman ang iyong alok, at ibahagi ang kanilang karanasan.")}
           </p>
         </div>
 
@@ -111,11 +115,19 @@ export function BenefitsSection() {
               </div>
 
               <h3 className="mt-8 text-xl font-semibold tracking-[-0.035em] text-[var(--foreground)]">
-                {benefit.title}
+                {t(benefit.title, {
+                  "Make Reviews Easier": "Gawing Mas Madali ang mga Review",
+                  "Connect With Customers": "Kumonekta sa mga Customer",
+                  "Stand Out Professionally": "Maging Propesyonal at Kapansin-pansin",
+                }[benefit.title])}
               </h3>
 
               <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                {benefit.description}
+                {t(benefit.description, {
+                  "Give happy customers a simple way to reach your review page with one tap. Less searching, fewer steps.": "Bigyan ang nasisiyahang customer ng simpleng paraan para puntahan ang review page sa isang tap. Mas kaunting paghahanap, mas kaunting hakbang.",
+                  "Make your social pages, services, and business information easier to discover through one convenient touchpoint.": "Gawing mas madaling makita ang iyong social pages, serbisyo, at impormasyon ng negosyo sa isang maginhawang touchpoint.",
+                  "Replace ordinary signage with a custom-branded NFC display that complements your space and customer experience.": "Palitan ang karaniwang signage ng custom-branded na NFC display na babagay sa iyong lugar at karanasan ng customer.",
+                }[benefit.description])}
               </p>
 
               <div
@@ -124,7 +136,7 @@ export function BenefitsSection() {
               />
 
               <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
-                Built for better experiences
+                {t("Built for better experiences", "Ginawa para sa mas magandang karanasan")}
               </p>
             </article>
           ))}

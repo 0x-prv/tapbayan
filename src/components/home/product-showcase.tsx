@@ -1,6 +1,9 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/layout/language-provider";
 
 const features = [
   {
@@ -37,6 +40,8 @@ function ArrowIcon() {
 }
 
 function ProductVisual() {
+  const { t } = useLanguage();
+
   return (
     <div className="relative min-w-0">
       <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#0a211a] shadow-[0_25px_70px_rgba(0,0,0,0.12)]">
@@ -55,12 +60,12 @@ function ProductVisual() {
           />
 
           <div className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/85 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#e2c994] sm:left-8 sm:top-8">
-            Featured Product
+            {t("Featured Product", "Tampok na Produkto")}
           </div>
 
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e2c994]">
-              Tapbayan Signature Collection
+              {t("Tapbayan Signature Collection", "Signature Collection ng Tapbayan")}
             </p>
 
             <h3 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
@@ -68,21 +73,21 @@ function ProductVisual() {
             </h3>
 
             <p className="mt-2 max-w-sm text-xs leading-6 text-white/85 sm:text-sm">
-              Premium NFC experiences designed
-              for modern customer-facing spaces.
+              {t("Premium NFC experiences designed for modern customer-facing spaces.", "Mga premium na NFC experience para sa mga modernong lugar na pinupuntahan ng customer.")}
             </p>
           </div>
         </div>
       </div>
 
       <p className="mt-4 text-center text-xs leading-6 text-[var(--muted)]">
-        Concept visualization. Final product design may vary.
+        {t("Concept visualization. Final product design may vary.", "Concept visualization. Maaaring mag-iba ang final na disenyo ng produkto.")}
       </p>
     </div>
   );
 }
 
 export function ProductShowcase() {
+  const { t } = useLanguage();
   return (
     <section
       id="featured-product"
@@ -97,25 +102,21 @@ export function ProductShowcase() {
           {/* Product details */}
           <div className="min-w-0 max-w-xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-              Our Signature Solution
+              {t("Our Signature Solution", "Ang Aming Signature Solution")}
             </p>
 
             <h2
               id="product-showcase-heading"
               className="section-heading text-[var(--foreground)]"
             >
-              Make every
+              {t("Make every", "Gawing mahalaga ang bawat")}
               <span className="heading-highlight text-gradient-gold">
-                customer interaction count.
+                {t("customer interaction count.", "pakikipag-ugnayan sa customer.")}
               </span>
             </h2>
 
             <p className="body-muted mt-7 text-base">
-              Meet the Tapbayan NFC Acrylic Display.
-              A premium tabletop solution that helps
-              customers reach your reviews, social profiles,
-              menus, or other important business pages
-              with a simple tap.
+              {t("Meet the Tapbayan NFC Acrylic Display. A premium tabletop solution that helps customers reach your reviews, social profiles, menus, or other important business pages with a simple tap.", "Kilalanin ang Tapbayan NFC Acrylic Display. Isang premium tabletop solution na tumutulong sa mga customer na puntahan ang iyong reviews, social profiles, menus, o iba pang mahalagang business page sa isang simpleng tap.")}
             </p>
 
             {/* Features */}
@@ -142,11 +143,19 @@ export function ProductShowcase() {
 
                   <div>
                     <h3 className="text-base font-semibold text-[var(--foreground)]">
-                      {feature.title}
+                      {t(feature.title, {
+                        "Custom Branding": "Custom na Branding",
+                        "One-Tap Access": "Access sa Isang Tap",
+                        "Premium Presentation": "Premium na Presentasyon",
+                      }[feature.title] ?? feature.title)}
                     </h3>
 
                     <p className="mt-1 text-sm leading-7 text-[var(--muted)]">
-                      {feature.description}
+                      {t(feature.description, {
+                        "Designed to complement your business identity.": "Dinisenyo para bumagay sa pagkakakilanlan ng iyong negosyo.",
+                        "Connect customers to your chosen digital destination.": "Ikonekta ang mga customer sa pinili mong digital destination.",
+                        "A modern tabletop display for customer-facing spaces.": "Modernong tabletop display para sa mga lugar na pinupuntahan ng customer.",
+                      }[feature.description] ?? feature.description)}
                     </p>
                   </div>
                 </div>
@@ -159,7 +168,7 @@ export function ProductShowcase() {
                 href="/contact"
                 className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-3.5 text-center text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
               >
-                Request a Custom Quote
+                {t("Request a Custom Quote", "Humingi ng Custom na Quote")}
                 <ArrowIcon />
               </Link>
 
@@ -167,14 +176,12 @@ export function ProductShowcase() {
                 href="/products"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-strong)] px-7 py-3.5 text-center text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)]"
               >
-                Explore Products
+                {t("Explore Products", "Tingnan ang mga Produkto")}
               </Link>
             </div>
 
             <p className="mt-6 text-xs leading-6 text-[var(--muted)]">
-              NFC functionality depends on device compatibility.
-              Product customization and availability are subject
-              to confirmation.
+              {t("NFC functionality depends on device compatibility. Product customization and availability are subject to confirmation.", "Ang NFC functionality ay nakadepende sa compatibility ng device. Kailangang kumpirmahin ang customization at availability ng produkto.")}
             </p>
           </div>
         </div>

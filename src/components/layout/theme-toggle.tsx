@@ -3,6 +3,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "./theme-provider";
+import { useLanguage } from "./language-provider";
 
 function SunIcon() {
   return (
@@ -53,6 +54,7 @@ function useIsMounted() {
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const mounted = useIsMounted();
 
   const isDark = mounted ? theme === "dark" : true;
@@ -62,12 +64,14 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       disabled={!mounted}
-      aria-label={
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-      }
-      title={
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-      }
+      aria-label={t(
+        isDark ? "Switch to light mode" : "Switch to dark mode",
+        isDark ? "Lumipat sa light mode" : "Lumipat sa dark mode"
+      )}
+      title={t(
+        isDark ? "Switch to light mode" : "Switch to dark mode",
+        isDark ? "Lumipat sa light mode" : "Lumipat sa dark mode"
+      )}
       className="
         inline-flex h-11 w-11 items-center justify-center
         rounded-control border border-[var(--border)]

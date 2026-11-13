@@ -5,6 +5,7 @@ import Link from "next/link";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/products/product-card";
 import { ProductDetails } from "@/components/products/product-details";
+import { LocalizedContent } from "@/components/layout/localized-content";
 
 export const metadata: Metadata = {
   title: "NFC Products",
@@ -18,7 +19,7 @@ export default function ProductsPage() {
   );
 
   return (
-    <>
+    <LocalizedContent><>
       {/* Page hero */}
       <section
         aria-labelledby="products-heading"
@@ -171,6 +172,6 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
-    </>
+    </></LocalizedContent>
   );
 }

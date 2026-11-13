@@ -1,8 +1,11 @@
 
+"use client";
+
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { footerNavigation } from "@/data/navigation";
+import { useLanguage } from "./language-provider";
 
 const FACEBOOK_URL =
   "https://www.facebook.com/profile.php?id=61573510591382";
@@ -48,6 +51,7 @@ function ArrowIcon() {
 }
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--background-soft)]">
       <div className="container-custom">
@@ -57,9 +61,7 @@ export function Footer() {
             <BrandLogo showTagline />
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-[var(--muted)]">
-              Helping modern businesses build stronger
-              customer connections through premium NFC
-              technology. One tap creates a smarter experience.
+              {t("Helping modern businesses build stronger customer connections through premium NFC technology. One tap creates a smarter experience.", "Tinutulungan ang mga modernong negosyo na bumuo ng mas matibay na koneksyon sa customer gamit ang premium NFC technology. Isang tap para sa mas matalinong karanasan.")}
             </p>
 
             {/* Actions */}
@@ -78,7 +80,7 @@ export function Footer() {
                   focus-visible:outline-[var(--gold)]
                 "
               >
-                Get a Free Quote
+                {t("Get a Free Quote", "Humingi ng Libreng Quote")}
                 <ArrowIcon />
               </Link>
 
@@ -110,7 +112,7 @@ export function Footer() {
           {/* Navigation */}
           <div>
             <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
-              Explore
+              {t("Explore", "Tuklasin")}
             </h2>
 
             <nav
@@ -131,7 +133,7 @@ export function Footer() {
                         focus-visible:outline-[var(--gold)]
                       "
                     >
-                      {item.label}
+                      {t(item.label, item.label === "How It Works" ? "Paano Gumagana" : item.label === "Products" ? "Mga Produkto" : item.label === "Solutions" ? "Mga Solusyon" : item.label === "About" ? "Tungkol sa Amin" : item.label === "Contact" ? "Kontakin Kami" : "Home")}
                     </Link>
                   </li>
                 ))}
@@ -142,7 +144,7 @@ export function Footer() {
           {/* Solutions */}
           <div>
             <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
-              Solutions
+              {t("Solutions", "Mga Solusyon")}
             </h2>
 
             <ul className="mt-6 space-y-4">
@@ -159,7 +161,7 @@ export function Footer() {
                       focus-visible:outline-[var(--gold)]
                     "
                   >
-                    {solution}
+                  {t(solution, solution.replace("Cafés", "Mga Café").replace("Hotels", "Mga Hotel").replace("Salons", "Mga Salon").replace("Retail Businesses", "Mga Retail na Negosyo"))}
                   </Link>
                 </li>
               ))}
@@ -178,11 +180,11 @@ export function Footer() {
           "
         >
           <p className="text-xs text-[var(--muted)]">
-  © 2026 Tapbayan. All rights reserved.
+  © 2026 Tapbayan. {t("All rights reserved.", "Nakalaan ang lahat ng karapatan.")}
 </p>
 
           <p className="text-xs text-[var(--muted)]">
-            Designed for smarter business connections.
+            {t("Designed for smarter business connections.", "Dinisenyo para sa mas matalinong koneksyon sa negosyo.")}
           </p>
         </div>
       </div>

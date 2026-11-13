@@ -1,11 +1,24 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
+import { useLanguage } from "@/components/layout/language-provider";
+
 const heroFeatures = [
-  "No app required",
-  "Custom branded",
-  "Easy customer access",
+  {
+    en: "No app required",
+    tl: "Hindi kailangan ng app",
+  },
+  {
+    en: "Custom branded",
+    tl: "May sariling branding",
+  },
+  {
+    en: "Easy customer access",
+    tl: "Madaling gamitin ng customer",
+  },
 ];
 
 function ArrowIcon() {
@@ -47,8 +60,10 @@ function CheckIcon() {
 }
 
 function NFCDisplayShowcase() {
+  const { t } = useLanguage();
+
   return (
-    <div className="relative min-w-0">
+    <div className="relative min-w-0 lg:w-[88%] lg:justify-self-end">
       {/* Background glow */}
       <div
         aria-hidden="true"
@@ -60,7 +75,10 @@ function NFCDisplayShowcase() {
         <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]">
           <Image
             src="/images/hero/tapbayan-hero.png"
-            alt="Tapbayan NFC acrylic display and smartphone showcasing a premium smart business connection experience"
+            alt={t(
+              "Tapbayan NFC acrylic display and smartphone showcasing a premium smart business connection experience",
+              "Tapbayan NFC acrylic display at smartphone para sa mas madaling digital na koneksyon ng negosyo"
+            )}
             fill
             priority
             sizes="(max-width: 1023px) 100vw, 50vw"
@@ -80,21 +98,28 @@ function NFCDisplayShowcase() {
             </p>
 
             <h2 className="mt-2 text-lg font-semibold tracking-tight text-white sm:text-xl">
-              Connect beyond the physical.
+              {t(
+                "Connect beyond the physical.",
+                "Koneksyon na higit pa sa pisikal."
+              )}
             </h2>
           </div>
         </div>
       </div>
 
       <p className="mt-4 text-center text-xs leading-6 text-[var(--muted)]">
-        Product concept visualization.
-        Final customization subject to confirmation.
+        {t(
+          "Product concept visualization. Final customization subject to confirmation.",
+          "Halimbawang disenyo ng produkto. Ang pinal na disenyo ay depende sa napagkasunduan."
+        )}
       </p>
     </div>
   );
 }
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative isolate flex items-center overflow-hidden bg-[var(--background)]">
       {/* Decorative background */}
@@ -108,29 +133,25 @@ export function HeroSection() {
         className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#c9a86a]/10 blur-[120px]"
       />
 
-      <div className="container-custom grid min-w-0 items-center gap-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:py-16">
+      <div className="container-custom grid min-w-0 items-center gap-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-[3fr_2fr] lg:gap-14 lg:py-16">
         {/* Left: Hero content */}
-        <div className="min-w-0 max-w-2xl">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[var(--border-strong)] px-4 py-2">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--gold)]" />
-
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
-              Smart NFC Solutions
-            </span>
-          </div>
-
+        <div className="hero-title-container min-w-0 max-w-2xl">
           <h1 className="hero-title text-[var(--foreground)]">
-            One tap.
-            <span className="heading-highlight text-gradient-gold">
-              More possibilities.
+            {t("One tap.", "Isang tap.")}
+
+            <span className="heading-highlight text-gradient-gold !whitespace-nowrap !leading-[1.12]">
+              {t(
+                "More possibilities.",
+                "Mas maraming magagawa."
+              )}
             </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-[var(--muted)] sm:text-lg">
-            Turn everyday customer interactions into
-            opportunities for more reviews, stronger
-            engagement, and lasting connections with
-            premium NFC solutions designed for your business.
+            {t(
+              "Turn everyday customer interactions into opportunities for more reviews, stronger engagement, and lasting connections with premium NFC solutions designed for your business.",
+              "Gawing oportunidad ang bawat pakikipag-ugnayan sa customer. Makakuha ng mas maraming reviews, mapalakas ang engagement, at bumuo ng pangmatagalang koneksyon gamit ang premium NFC solutions na ginawa para sa iyong negosyo."
+            )}
           </p>
 
           {/* CTA buttons */}
@@ -139,7 +160,11 @@ export function HeroSection() {
               href="/contact"
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-center text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
             >
-              Get Your Custom NFC Solution
+              {t(
+                "Get Your Custom NFC Solution",
+                "Magpagawa ng Custom NFC"
+              )}
+
               <ArrowIcon />
             </Link>
 
@@ -147,7 +172,10 @@ export function HeroSection() {
               href="/how-it-works"
               className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-strong)] px-7 py-4 text-center text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
             >
-              See How It Works
+              {t(
+                "See How It Works",
+                "Alamin Kung Paano"
+              )}
             </Link>
           </div>
 
@@ -155,11 +183,12 @@ export function HeroSection() {
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4 border-t border-[var(--border)] pt-7">
             {heroFeatures.map((feature) => (
               <span
-                key={feature}
+                key={feature.en}
                 className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]"
               >
                 <CheckIcon />
-                {feature}
+
+                {t(feature.en, feature.tl)}
               </span>
             ))}
           </div>

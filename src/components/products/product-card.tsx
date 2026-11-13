@@ -2,16 +2,34 @@
 import Link from "next/link";
 
 import type { Product } from "@/data/products";
+import { LocalizedContent } from "@/components/layout/localized-content";
 
 type ProductCardProps = {
   product: Product;
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  const t = (english: string, tagalog: string) => {
+    void tagalog;
+    return english;
+  };
   const isComingSoon = product.availability === "coming-soon";
+  const tagalog = {
+    "nfc-acrylic-display": {
+      category: "Matalinong Tabletop Solutions",
+      tagline: "Gawing oportunidad sa negosyo ang bawat tap.",
+      description: "Isang premium at customizable na acrylic tabletop NFC display para ma-access ng mga customer ang iyong digital menus, reviews, booking pages, social media profiles, at iba pang business destination sa isang tap.",
+    },
+    "nfc-digital-calling-card": {
+      category: "Matalinong Business Cards",
+      tagline: "Ang iyong professional profile, naibabahagi sa isang tap.",
+      description: "Isang customizable na NFC business card concept na nagbubukas ng iyong personalized digital landing page sa compatible na smartphone.",
+    },
+  }[product.id];
 
   return (
-    <article className="hover-lift group flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]">
+    <LocalizedContent>
+      <article className="hover-lift group flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#09251b]">
         {product.image ? (
           <Image
@@ -35,13 +53,13 @@ export function ProductCard({ product }: ProductCardProps) {
         />
 
         <span className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#e2c994]">
-          {isComingSoon ? "Coming Soon" : "Custom Inquiry"}
+          {isComingSoon ? t("Coming Soon", "Parating Na") : t("Custom Inquiry", "Custom na Inquiry")}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
-          {product.category}
+          {t(product.category, tagalog?.category ?? product.category)}
         </p>
 
         <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[var(--foreground)]">
@@ -49,11 +67,11 @@ export function ProductCard({ product }: ProductCardProps) {
         </h3>
 
         <p className="mt-3 text-sm font-medium text-[var(--foreground)]">
-          {product.tagline}
+          {t(product.tagline, tagalog?.tagline ?? product.tagline)}
         </p>
 
         <p className="mt-4 line-clamp-3 text-sm leading-7 text-[var(--muted)]">
-          {product.description}
+          {t(product.description, tagalog?.description ?? product.description)}
         </p>
 
         <ul className="mt-7 space-y-3 border-t border-[var(--border)] pt-6">
@@ -77,7 +95,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 />
               </svg>
 
-              <span>{feature.title}</span>
+              <span>{t(feature.title, feature.title)}</span>
             </li>
           ))}
         </ul>
@@ -92,8 +110,8 @@ export function ProductCard({ product }: ProductCardProps) {
             className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
           >
             {isComingSoon
-              ? "Ask About This Product"
-              : "Request a Quote"}
+              ? t("Ask About This Product", "Magtanong Tungkol sa Produkto")
+              : t("Request a Quote", "Humingi ng Quote")}
 
             <svg
               aria-hidden="true"
@@ -112,6 +130,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </Link>
         </div>
       </div>
-    </article>
+      </article>
+    </LocalizedContent>
   );
 }

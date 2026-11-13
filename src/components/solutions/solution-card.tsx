@@ -1,6 +1,9 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/components/layout/language-provider";
 
 import type { BusinessSolution } from "@/data/solutions";
 
@@ -79,6 +82,37 @@ export function SolutionCard({
   solution,
   index = 0,
 }: SolutionCardProps) {
+  const { t } = useLanguage();
+  const tagalog = {
+    "hotels-staycations": {
+      category: "Hospitality",
+      name: "Mga Hotel at Staycation",
+      headline: "Gawing mas makabuluhan ang bawat interaksyon ng bisita.",
+      description: "Bigyan ang mga bisita ng maginhawang paraan para ma-access ang impormasyon ng property, review page, booking links, at social media sa pamamagitan ng branded NFC display.",
+      benefits: ["Gawing mas madaling ma-access ang guest reviews", "Ibahagi ang impormasyon ng property digitally", "Ikonekta ang mga bisita sa booking at social pages"],
+    },
+    "cafes-restaurants": {
+      category: "Pagkain at Inumin",
+      name: "Mga Café at Restaurant",
+      headline: "Mas matalinong koneksyon sa bawat mesa.",
+      description: "Tulungan ang mga diner na makita ang menu, review page, promotions, o social profiles sa isang tap sa customized tabletop NFC display.",
+      benefits: ["Magbigay ng maginhawang access sa digital menus", "Gawing madaling mahanap ang review pages", "Ibahagi ang promotions at social profiles"],
+    },
+    "salons-spas": {
+      category: "Beauty at Wellness",
+      name: "Mga Salon at Spa",
+      headline: "Gawing pangmatagalang koneksyon ang mga appointment.",
+      description: "Gawing madali para sa mga client na tuklasin ang iyong serbisyo, mag-iwan ng feedback, sundan ang social pages, o puntahan ang booking link.",
+      benefits: ["Ikonekta ang mga client sa appointment booking", "Gawing mas accessible ang feedback at reviews", "Ipakita ang serbisyo at social profiles"],
+    },
+    "retail-local-shops": {
+      category: "Retail",
+      name: "Retail at mga Lokal na Tindahan",
+      headline: "Panatilihing konektado ang mga customer kahit nasa labas na ng tindahan.",
+      description: "Ikonekta ang mga shopper sa iyong online store, product catalog, review page, o social media gamit ang premium branded NFC display.",
+      benefits: ["Ibahagi ang online shop at product catalog", "Gawing mas madaling ma-access ang customer reviews", "Ikonekta ang mga shopper sa social channels"],
+    },
+  }[solution.id];
   return (
     <article className="hover-lift group flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]">
       {/* Industry image */}
@@ -110,11 +144,11 @@ export function SolutionCard({
 
         <div className="absolute bottom-5 left-5 right-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e2c994]">
-            {solution.category}
+            {t(solution.category, tagalog?.category ?? solution.category)}
           </p>
 
           <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
-            {solution.name}
+            {t(solution.name, tagalog?.name ?? solution.name)}
           </h3>
         </div>
       </div>
@@ -126,16 +160,16 @@ export function SolutionCard({
         </div>
 
         <h4 className="text-lg font-semibold leading-snug tracking-[-0.025em] text-[var(--foreground)]">
-          {solution.headline}
+          {t(solution.headline, tagalog?.headline ?? solution.headline)}
         </h4>
 
         <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-          {solution.description}
+          {t(solution.description, tagalog?.description ?? solution.description)}
         </p>
 
         <div className="mt-7 border-t border-[var(--border)] pt-6">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
-            Key Benefits
+            {t("Key Benefits", "Mga Pangunahing Benepisyo")}
           </p>
 
           <ul className="mt-4 space-y-3">
@@ -158,7 +192,7 @@ export function SolutionCard({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>{benefit}</span>
+                <span>{t(benefit, tagalog?.benefits[solution.benefits.indexOf(benefit)] ?? benefit)}</span>
               </li>
             ))}
           </ul>
@@ -169,10 +203,13 @@ export function SolutionCard({
             href={`/contact?solution=${encodeURIComponent(
               solution.id,
             )}`}
-            aria-label={`Inquire about Tapbayan for ${solution.name}`}
+            aria-label={t(
+              `Inquire about Tapbayan for ${solution.name}`,
+              `Magtanong tungkol sa Tapbayan para sa ${tagalog?.name ?? solution.name}`
+            )}
             className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[var(--border-strong)] px-5 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--gold)] hover:bg-[var(--background-soft)]"
           >
-            Inquire About This Solution
+            {t("Inquire About This Solution", "Magtanong Tungkol sa Solution na Ito")}
 
             <svg
               aria-hidden="true"

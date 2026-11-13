@@ -1,10 +1,11 @@
 
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
+import { Barlow_Condensed, DM_Sans } from "next/font/google";
 
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { LanguageProvider } from "@/components/layout/language-provider";
 
 import "./globals.css";
 
@@ -14,9 +15,10 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
+  weight: "600",
   display: "swap",
 });
 
@@ -107,19 +109,22 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
+
       <body
-        className={`${dmSans.variable} ${manrope.variable} antialiased`}
+        className={`${dmSans.variable} ${barlowCondensed.variable} antialiased`}
       >
         <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar />
+          <LanguageProvider>
+            <div className="flex min-h-screen flex-col">
+              <Navbar />
 
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
 
-            <Footer />
-          </div>
+              <Footer />
+            </div>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

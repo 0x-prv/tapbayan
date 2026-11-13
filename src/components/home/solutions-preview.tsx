@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/layout/language-provider";
 
 const solutions = [
   {
@@ -79,6 +82,7 @@ function SolutionIconGraphic({ type }: { type: SolutionIcon }) {
 }
 
 export function SolutionsPreview() {
+  const { t } = useLanguage();
   return (
     <section
       aria-labelledby="solutions-heading"
@@ -88,23 +92,21 @@ export function SolutionsPreview() {
         <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-              Built for Your Industry
+              {t("Built for Your Industry", "Ginawa para sa Iyong Industriya")}
             </p>
 
             <h2
               id="solutions-heading"
               className="section-heading text-[var(--foreground)]"
             >
-              Smart solutions for
+              {t("Smart solutions for", "Matalinong solution para sa")}
               <span className="heading-highlight text-gradient-gold">
-                every business.
+                {t("every business.", "bawat negosyo.")}
               </span>
             </h2>
 
             <p className="body-muted mt-6 max-w-2xl text-sm sm:text-base">
-              From hospitality to retail, Tapbayan makes it
-              easier for customers to engage with your brand
-              and find the information that matters.
+              {t("From hospitality to retail, Tapbayan makes it easier for customers to engage with your brand and find the information that matters.", "Mula hospitality hanggang retail, ginagawang mas madali ng Tapbayan para sa mga customer na makipag-ugnayan sa iyong brand at makita ang mahalagang impormasyon.")}
             </p>
           </div>
 
@@ -112,7 +114,7 @@ export function SolutionsPreview() {
             href="/solutions"
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 self-start rounded-xl border border-[var(--border-strong)] px-6 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)]"
           >
-            Explore All Solutions
+            {t("Explore All Solutions", "Tingnan ang Lahat ng Solution")}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -135,19 +137,32 @@ export function SolutionsPreview() {
 
               <div className="mt-auto pt-10">
                 <h3 className="text-xl font-semibold tracking-[-0.035em] text-[var(--foreground)]">
-                  {solution.title}
+                  {t(solution.title, {
+                    "Hotels & Staycations": "Mga Hotel at Staycation",
+                    "Cafés & Restaurants": "Mga Café at Restaurant",
+                    "Salons & Spas": "Mga Salon at Spa",
+                    "Retail & Local Shops": "Retail at mga Lokal na Tindahan",
+                  }[solution.title] ?? solution.title)}
                 </h3>
 
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                  {solution.description}
+                  {t(solution.description, {
+                    "Help guests access property guides, important information, and review pages through one convenient tap.": "Tulungan ang mga bisita na ma-access ang property guides, mahalagang impormasyon, at review pages sa isang maginhawang tap.",
+                    "Connect diners to your digital menu, social pages, promotions, and customer review platforms.": "Ikonekta ang mga diner sa iyong digital menu, social pages, promotions, at customer review platforms.",
+                    "Make it easier for clients to discover your services, booking pages, and online business profiles.": "Gawing mas madali para sa mga client na makita ang iyong serbisyo, booking pages, at online business profiles.",
+                    "Guide shoppers toward your product catalogs, online store, social profiles, and special offers.": "Gabayan ang mga shopper sa iyong product catalogs, online store, social profiles, at special offers.",
+                  }[solution.description])}
                 </p>
 
                 <Link
                   href="/solutions"
-                  aria-label={`Learn more about ${solution.title}`}
+                  aria-label={t(
+                    `Learn more about ${solution.title}`,
+                    `Alamin pa ang tungkol sa ${solution.title}`
+                  )}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold)] transition-colors hover:text-[var(--gold-light)]"
                 >
-                  Learn More
+                  {t("Learn More", "Alamin Pa")}
                   <span aria-hidden="true">↗</span>
                 </Link>
               </div>

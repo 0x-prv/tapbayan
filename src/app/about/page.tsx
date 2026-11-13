@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LocalizedContent } from "@/components/layout/localized-content";
 
 export const metadata: Metadata = {
   title: "About Tapbayan",
@@ -51,7 +52,7 @@ function ArrowIcon() {
 
 export default function AboutPage() {
   return (
-    <>
+    <LocalizedContent><>
       {/* About Hero */}
       <section
         aria-labelledby="about-heading"
@@ -314,6 +315,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </>
+    </></LocalizedContent>
   );
 }
