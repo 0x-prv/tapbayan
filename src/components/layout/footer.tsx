@@ -8,6 +8,7 @@ import {
   externalNavigation,
   footerNavigation,
 } from "@/data/navigation";
+import { TAPBAYAN_SUPPORT_EMAIL } from "@/data/external-links";
 import { useLanguage } from "./language-provider";
 
 const FACEBOOK_URL =
@@ -110,6 +111,24 @@ export function Footer() {
                 Facebook
               </a>
             </div>
+
+            <a
+              href={`mailto:${TAPBAYAN_SUPPORT_EMAIL}`}
+              className="
+                mt-6 inline-flex flex-col rounded-lg
+                px-1 py-1 text-sm text-[var(--muted)]
+                transition-colors duration-200
+                hover:text-[var(--gold)]
+                focus-visible:outline-2
+                focus-visible:outline-offset-2
+                focus-visible:outline-[var(--gold)]
+              "
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.14em]">
+                {t("Email Us", "I-email Kami")}
+              </span>
+              <span className="mt-1">{TAPBAYAN_SUPPORT_EMAIL}</span>
+            </a>
           </div>
 
           {/* Navigation */}

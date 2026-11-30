@@ -46,16 +46,16 @@ export default function ContactPage() {
             </p>
 
             <h1 className="page-hero-title text-[var(--foreground)]">
-              Let&apos;s create
+              Place your order.
               <span className="heading-highlight text-gradient-gold">
-                smarter connections.
+                We&apos;ll handle the next step.
               </span>
             </h1>
 
             <p className="page-hero-lede mt-7">
-              Have an idea for your business? Tell us about
-              your brand and discover how a customized Tapbayan
-              NFC display could support your customer experience.
+              Choose Tapbayan Cards or Tapbayan Pets, enter
+              your delivery details, and we&apos;ll contact you
+              to confirm your order.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">

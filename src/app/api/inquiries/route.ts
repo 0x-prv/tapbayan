@@ -4,25 +4,11 @@ import { Resend } from "resend";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 import { createHash } from "node:crypto";
-
-type InquiryData = {
-  name: string;
-  email: string;
-  phone: string;
-  businessName: string;
-  businessType: string;
-  message: string;
-  product: string;
-  solution: string;
-};
-
-const allowedBusinessTypes = [
-  "Hotel / Staycation",
-  "Café / Restaurant",
-  "Salon / Spa",
-  "Retail / Local Shop",
-  "Other",
-];
+import {
+  ALLOWED_ORDER_PRODUCTS,
+  validateInquiry,
+  type InquiryData,
+} from "@/lib/validation";
 
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
 const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -135,7 +121,7 @@ export async function POST(request: Request) {
           {
             success: false,
             error:
-              "Too many inquiries. Please try again later.",
+              "Too many orders. Please try again later.",
           },
           {
             status: 429,
@@ -198,7 +184,7 @@ export async function POST(request: Request) {
       typeof parsed !== "object" ||
       Array.isArray(parsed)
     ) {
-      return jsonError("Invalid inquiry data.", 400);
+      return jsonError("Invalid order data.", 400);
     }
 
     const data = parsed as Record<string, unknown>;
@@ -207,75 +193,56 @@ export async function POST(request: Request) {
     const website = readField(data, "website", 500);
 
     if (website === null) {
-      return jsonError("Invalid inquiry data.", 400);
+      return jsonError("Invalid order data.", 400);
     }
 
     if (website !== "") {
       // Quietly discard suspected bot submissions.
       return NextResponse.json({
         success: true,
-        message: "Your inquiry has been submitted.",
+        message: "Your order has been submitted.",
       });
     }
 
-    const inquiry: InquiryData = {
-      name: readField(data, "name", 100) ?? "",
-      email: readField(data, "email", 254) ?? "",
-      phone: readField(data, "phone", 30) ?? "",
-      businessName:
-        readField(data, "businessName", 120) ?? "",
-      businessType:
-        readField(data, "businessType", 80) ?? "",
-      message: readField(data, "message", 2000) ?? "",
-      product: readField(data, "product", 120) ?? "",
-      solution: readField(data, "solution", 120) ?? "",
-    };
+    const validation = validateInquiry(data);
 
-    const emailPattern =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (
-      !inquiry.name ||
-      !emailPattern.test(inquiry.email) ||
-      !inquiry.businessName ||
-      !allowedBusinessTypes.includes(
-        inquiry.businessType
-      ) ||
-      inquiry.message.length < 10
-    ) {
+    if (!validation.success) {
       return jsonError(
-        "Please check your inquiry details and try again.",
+        validation.error,
         400
       );
     }
 
+    const inquiry: InquiryData = validation.data;
+    const productName =
+      ALLOWED_ORDER_PRODUCTS[inquiry.product as keyof typeof ALLOWED_ORDER_PRODUCTS];
+
     const safe = (value: string) =>
       escapeHtml(value || "Not provided");
+    const safeSubject = (value: string) =>
+      value.replace(/[\r\n]+/g, " ").trim();
 
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#17251f">
         <div style="background:#071a15;padding:28px;border-radius:12px 12px 0 0">
           <h1 style="color:#c9a86a;margin:0">TAPBAYAN</h1>
           <p style="color:#ffffff;margin:8px 0 0">
-            New Business Inquiry
+            New Tapbayan Order
           </p>
         </div>
 
         <div style="padding:28px;border:1px solid #e5e7eb">
-          <h2>Customer Details</h2>
+          <h2>Order Details</h2>
 
+          <p><strong>Product:</strong> ${safe(productName)}</p>
+          <p><strong>Quantity:</strong> ${inquiry.quantity}</p>
           <p><strong>Name:</strong> ${safe(inquiry.name)}</p>
-          <p><strong>Email:</strong> ${safe(inquiry.email)}</p>
+          ${inquiry.email ? `<p><strong>Email:</strong> ${safe(inquiry.email)}</p>` : ""}
           <p><strong>Phone:</strong> ${safe(inquiry.phone)}</p>
-          <p><strong>Business:</strong> ${safe(inquiry.businessName)}</p>
-          <p><strong>Business Type:</strong> ${safe(inquiry.businessType)}</p>
-          <p><strong>Product:</strong> ${safe(inquiry.product)}</p>
-          <p><strong>Solution:</strong> ${safe(inquiry.solution)}</p>
+          <p><strong>Address:</strong> ${safe(inquiry.address)}</p>
+          <p><strong>Notes:</strong> ${safe(inquiry.notes)}</p>
+          ${inquiry.solution ? `<p><strong>Solution:</strong> ${safe(inquiry.solution)}</p>` : ""}
 
-          <h2>Customer Message</h2>
-          <p style="white-space:pre-wrap;line-height:1.7">
-            ${safe(inquiry.message)}
-          </p>
         </div>
       </div>
     `;
@@ -286,16 +253,13 @@ export async function POST(request: Request) {
       await resend.emails.send({
         from: fromEmail,
         to: [toEmail],
-        replyTo: inquiry.email,
-        subject: `Tapbayan Inquiry - ${inquiry.businessName}`,
+        ...(inquiry.email ? { replyTo: inquiry.email } : {}),
+        subject: `New Order: ${productName} x${inquiry.quantity} - ${safeSubject(inquiry.name)}`,
         html,
       });
 
     if (error || !result?.id) {
-      console.error(
-        "Resend inquiry delivery error:",
-        error
-      );
+      console.error("Resend order delivery error.");
 
       return jsonError(
         "Unable to send your inquiry. Please try again later.",
@@ -305,7 +269,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Your inquiry has been submitted.",
+      message: "Your order has been submitted.",
     });
   } catch (error) {
     console.error("Inquiry API error:", error);

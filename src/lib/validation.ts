@@ -1,8 +1,7 @@
-
 /**
- * TAPBAYAN — Inquiry Validation
+ * TAPBAYAN - Order Validation
  *
- * Shared validation rules for business inquiries.
+ * Shared validation rules for Tapbayan orders.
  * Safe to import in client and server components.
  *
  * Never trust client-side validation alone.
@@ -12,30 +11,28 @@ export const INQUIRY_LIMITS = {
   name: 100,
   email: 254,
   phone: 30,
-  businessName: 120,
-  businessType: 80,
-  message: 2000,
-  product: 120,
+  address: 300,
+  notes: 1000,
+  product: 80,
   solution: 120,
   website: 500,
-  minimumMessage: 10,
+  minimumAddress: 10,
+  minimumQuantity: 1,
+  maximumQuantity: 20,
 } as const;
 
-export const ALLOWED_BUSINESS_TYPES = [
-  "Hotel / Staycation",
-  "Café / Restaurant",
-  "Salon / Spa",
-  "Retail / Local Shop",
-  "Other",
-] as const;
+export const ALLOWED_ORDER_PRODUCTS = {
+  "nfc-digital-calling-card": "Tapbayan Cards",
+  "nfc-pet-tag": "Tapbayan Pets",
+} as const;
 
 export type InquiryData = {
   name: string;
   email: string;
   phone: string;
-  businessName: string;
-  businessType: string;
-  message: string;
+  address: string;
+  quantity: number;
+  notes: string;
   product: string;
   solution: string;
 };
@@ -51,21 +48,32 @@ export type InquiryValidationResult =
     };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[0-9][0-9 -]*$/;
 
-function readField(
+function readStringField(
   data: Record<string, unknown>,
-  key: keyof typeof INQUIRY_LIMITS,
+  key: string,
+  maxLength: number,
 ): string | null {
   const value = data[key];
 
   if (
     typeof value !== "string" ||
-    value.length > INQUIRY_LIMITS[key]
+    value.length > maxLength
   ) {
     return null;
   }
 
   return value.trim();
+}
+
+function readOptionalStringField(
+  data: Record<string, unknown>,
+  key: string,
+  maxLength: number,
+): string | null {
+  if (!(key in data)) return "";
+  return readStringField(data, key, maxLength);
 }
 
 export function isValidEmail(value: string): boolean {
@@ -75,16 +83,18 @@ export function isValidEmail(value: string): boolean {
   );
 }
 
-export function isAllowedBusinessType(
+export function isValidPhone(value: string): boolean {
+  return PHONE_PATTERN.test(value);
+}
+
+export function isAllowedOrderProduct(
   value: string,
 ): boolean {
-  return ALLOWED_BUSINESS_TYPES.some(
-    (businessType) => businessType === value,
-  );
+  return value in ALLOWED_ORDER_PRODUCTS;
 }
 
 /**
- * Validates and normalizes an inquiry payload.
+ * Validates and normalizes an order payload.
  *
  * Returns a typed result instead of throwing.
  */
@@ -98,53 +108,62 @@ export function validateInquiry(
   ) {
     return {
       success: false,
-      error: "Invalid inquiry data.",
+      error: "Invalid order data.",
     };
   }
 
   const data = payload as Record<string, unknown>;
+  const name = readStringField(data, "name", INQUIRY_LIMITS.name);
+  const email = readOptionalStringField(data, "email", INQUIRY_LIMITS.email);
+  const phone = readStringField(data, "phone", INQUIRY_LIMITS.phone);
+  const address = readStringField(data, "address", INQUIRY_LIMITS.address);
+  const notes = readOptionalStringField(data, "notes", INQUIRY_LIMITS.notes);
+  const product = readStringField(data, "product", INQUIRY_LIMITS.product);
+  const solution = readOptionalStringField(data, "solution", INQUIRY_LIMITS.solution);
+  const quantity = data.quantity;
 
-  const fields = {
-    name: readField(data, "name"),
-    email: readField(data, "email"),
-    phone: readField(data, "phone"),
-    businessName: readField(data, "businessName"),
-    businessType: readField(data, "businessType"),
-    message: readField(data, "message"),
-    product: readField(data, "product"),
-    solution: readField(data, "solution"),
-  };
-
-  // Reject fields that exceed their maximum lengths
-  // or contain values of an unexpected type.
-  if (Object.values(fields).some((value) => value === null)) {
+  if (
+    name === null ||
+    email === null ||
+    phone === null ||
+    address === null ||
+    notes === null ||
+    product === null ||
+    solution === null ||
+    typeof quantity !== "number"
+  ) {
     return {
       success: false,
-      error: "Please check your inquiry details and try again.",
+      error: "Please check your order details and try again.",
     };
   }
 
   const inquiry: InquiryData = {
-    name: fields.name ?? "",
-    email: fields.email ?? "",
-    phone: fields.phone ?? "",
-    businessName: fields.businessName ?? "",
-    businessType: fields.businessType ?? "",
-    message: fields.message ?? "",
-    product: fields.product ?? "",
-    solution: fields.solution ?? "",
+    name,
+    email,
+    phone,
+    address,
+    quantity,
+    notes,
+    product,
+    solution,
   };
 
   if (
     !inquiry.name ||
-    !isValidEmail(inquiry.email) ||
-    !inquiry.businessName ||
-    !isAllowedBusinessType(inquiry.businessType) ||
-    inquiry.message.length < INQUIRY_LIMITS.minimumMessage
+    (inquiry.email && !isValidEmail(inquiry.email)) ||
+    !inquiry.phone ||
+    !isValidPhone(inquiry.phone) ||
+    !inquiry.address ||
+    inquiry.address.length < INQUIRY_LIMITS.minimumAddress ||
+    !Number.isInteger(inquiry.quantity) ||
+    inquiry.quantity < INQUIRY_LIMITS.minimumQuantity ||
+    inquiry.quantity > INQUIRY_LIMITS.maximumQuantity ||
+    !isAllowedOrderProduct(inquiry.product)
   ) {
     return {
       success: false,
-      error: "Please check your inquiry details and try again.",
+      error: "Please check your order details and try again.",
     };
   }
 
@@ -162,7 +181,11 @@ export function validateInquiry(
 export function validateHoneypot(
   payload: Record<string, unknown>,
 ): "valid" | "bot" | "invalid" {
-  const website = readField(payload, "website");
+  const website = readStringField(
+    payload,
+    "website",
+    INQUIRY_LIMITS.website,
+  );
 
   if (website === null) {
     return "invalid";
