@@ -1,7 +1,6 @@
 
 "use client";
 
-import Link from "next/link";
 import { useLanguage } from "@/components/layout/language-provider";
 import type { Product } from "@/data/products";
 
@@ -11,7 +10,9 @@ type ProductDetailsProps = {
 
 export function ProductDetails({ product }: ProductDetailsProps) {
   const { t } = useLanguage();
-  const isComingSoon = product.availability === "coming-soon";
+  const isComingSoon =
+    product.status === "coming-soon" ||
+    product.availability === "coming-soon";
   const featureTranslations: Record<string, { title: string; description: string }> = {
     "Custom Business Branding": {
       title: "Custom na Branding ng Negosyo",
@@ -181,13 +182,15 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               </p>
             </div>
 
-            <Link
-              href={`/contact?product=${encodeURIComponent(product.id)}`}
-              className="inline-flex min-h-13 shrink-0 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="inline-flex min-h-13 shrink-0 cursor-not-allowed items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[#071a15] opacity-60"
             >
-              {isComingSoon ? t("Contact Us", "Kontakin Kami") : t("Request a Quote", "Humingi ng Quote")}
+              {isComingSoon ? t("Coming Soon", "Malapit na") : t("Request a Quote", "Humingi ng Quote")}
               <span aria-hidden="true">↗</span>
-            </Link>
+            </button>
           </div>
         </div>
 

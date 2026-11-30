@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
+  <title id="title">Tapbayan Pets</title>
+  <desc id="description">Tapbayan Pets NFC pet tag placeholder</desc>
+  <rect width="1200" height="900" fill="#071a15" />
+  <rect x="48" y="48" width="1104" height="804" rx="42" fill="#0b291f" stroke="#c9a86a" stroke-width="4" />
+  <circle cx="600" cy="330" r="132" fill="#174636" stroke="#e2c994" stroke-width="5" />
+  <path d="M535 300c-28-45-74-47-88-20-12 23 5 56 44 72m174-52c28-45 74-47 88-20 12 23-5 56-44 72M515 382c-17 36-9 75 24 92 37 19 85 19 122 0 33-17 41-56 24-92" fill="none" stroke="#e2c994" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" />
+  <circle cx="548" cy="350" r="12" fill="#e2c994" />
+  <circle cx="652" cy="350" r="12" fill="#e2c994" />
+  <path d="M582 405c12 10 24 10 36 0" fill="none" stroke="#e2c994" stroke-linecap="round" stroke-width="12" />
+  <text x="600" y="650" fill="#e2c994" font-family="Arial, sans-serif" font-size="64" font-weight="700" text-anchor="middle">Tapbayan Pets</text>
+  <text x="600" y="710" fill="#9bb7aa" font-family="Arial, sans-serif" font-size="28" text-anchor="middle">NFC pet tag - public pet profile</text>
+</svg>

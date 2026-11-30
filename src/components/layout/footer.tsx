@@ -4,7 +4,10 @@
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
-import { footerNavigation } from "@/data/navigation";
+import {
+  externalNavigation,
+  footerNavigation,
+} from "@/data/navigation";
 import { useLanguage } from "./language-provider";
 
 const FACEBOOK_URL =
@@ -135,6 +138,37 @@ export function Footer() {
                     >
                       {t(item.label, item.label === "How It Works" ? "Paano Gumagana" : item.label === "Products" ? "Mga Produkto" : item.label === "Solutions" ? "Mga Solusyon" : item.label === "About" ? "Tungkol sa Amin" : item.label === "Contact" ? "Kontakin Kami" : "Home")}
                     </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <h2 className="mt-8 text-sm font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
+              Tapbayan Apps
+            </h2>
+
+            <nav
+              aria-label="Tapbayan apps"
+              className="mt-6"
+            >
+              <ul className="space-y-4">
+                {externalNavigation.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        text-sm text-[var(--muted)]
+                        transition-colors duration-200
+                        hover:text-[var(--gold)]
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-2
+                        focus-visible:outline-[var(--gold)]
+                      "
+                    >
+                      {item.label}
+                    </a>
                   </li>
                 ))}
               </ul>

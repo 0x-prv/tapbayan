@@ -7,7 +7,7 @@ import { LocalizedContent } from "@/components/layout/localized-content";
 export const metadata: Metadata = {
   title: "How It Works",
   description:
-    "Learn how Tapbayan NFC Acrylic Displays and NFC Digital Calling Cards connect people to menus, reviews, business links, and personalized digital profiles.",
+    "Learn how Tapbayan NFC Acrylic Displays and Tapbayan Cards connect people to menus, reviews, business links, and personalized digital profiles.",
 };
 
 const steps = [
@@ -15,7 +15,7 @@ const steps = [
     number: "01",
     title: "Choose Your Product",
     description:
-      "Select an NFC Acrylic Tabletop Display for your business or an NFC Digital Calling Card for sharing your professional profile.",
+      "Select an NFC Acrylic Tabletop Display for your business or Tapbayan Cards for sharing your professional profile.",
   },
   {
     number: "02",
@@ -72,7 +72,7 @@ const productExperiences = [
     ],
   },
   {
-    name: "NFC Digital Calling Card",
+    name: "Tapbayan Cards",
     category: "For Professionals",
     image:
       "/images/products/tapbayan-nfc-digital-calling-card.png",

@@ -1,4 +1,9 @@
 
+import {
+  TAPBAYAN_CARDS_URL,
+  TAPBAYAN_PETS_URL,
+} from "@/data/external-links";
+
 export type NavigationItem = {
   label: string;
   href: string;
@@ -32,6 +37,17 @@ export const footerNavigation: NavigationItem[] = [
   {
     label: "Contact",
     href: "/contact",
+  },
+];
+
+export const externalNavigation: NavigationItem[] = [
+  {
+    label: "Tapbayan Cards",
+    href: TAPBAYAN_CARDS_URL,
+  },
+  {
+    label: "Tapbayan Pets",
+    href: TAPBAYAN_PETS_URL,
   },
 ];
 

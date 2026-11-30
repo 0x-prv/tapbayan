@@ -1,4 +1,9 @@
 
+import {
+  TAPBAYAN_CARDS_URL,
+  TAPBAYAN_PETS_URL,
+} from "@/data/external-links";
+
 export type ProductFeature = {
   title: string;
   description: string;
@@ -14,6 +19,8 @@ export type Product = {
   useCases: string[];
   featured: boolean;
   availability: "inquiry" | "coming-soon";
+  externalUrl?: string;
+  status?: "live" | "coming-soon";
   image?: string;
 };
 
@@ -57,10 +64,11 @@ export const products: Product[] = [
     ],
     featured: true,
     availability: "inquiry",
+    status: "coming-soon",
   },
   {
     id: "nfc-digital-calling-card",
-    name: "NFC Digital Calling Card",
+    name: "Tapbayan Cards",
     category: "Smart Business Cards",
     tagline: "Your professional profile, shared with one tap.",
     description:
@@ -99,6 +107,43 @@ export const products: Product[] = [
     ],
     featured: false,
     availability: "inquiry",
+    externalUrl: TAPBAYAN_CARDS_URL,
+    status: "live",
+  },
+  {
+    id: "nfc-pet-tag",
+    name: "Tapbayan Pets",
+    category: "NFC Pet Tags",
+    tagline: "A simple tap to a public pet profile.",
+    description:
+      "An NFC pet tag that opens a public pet profile page on a compatible smartphone.",
+    image: "/images/products/tapbayan-pets-placeholder.svg",
+    features: [
+      {
+        title: "Public Pet Profile",
+        description:
+          "Share a public profile page with your pet's important information.",
+      },
+      {
+        title: "One-Tap Access",
+        description:
+          "A compatible NFC-enabled smartphone can open the pet profile through a simple tap.",
+      },
+      {
+        title: "Profile Link on the Tag",
+        description:
+          "Keep the profile link available from the NFC pet tag.",
+      },
+    ],
+    useCases: [
+      "Pet Owners",
+      "Dogs & Cats",
+      "Everyday Walks",
+    ],
+    featured: false,
+    availability: "inquiry",
+    externalUrl: TAPBAYAN_PETS_URL,
+    status: "live",
   },
 ];
 

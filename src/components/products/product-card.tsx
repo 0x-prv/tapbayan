@@ -13,7 +13,9 @@ export function ProductCard({ product }: ProductCardProps) {
     void tagalog;
     return english;
   };
-  const isComingSoon = product.availability === "coming-soon";
+  const isComingSoon =
+    product.status === "coming-soon" ||
+    product.availability === "coming-soon";
   const tagalog = {
     "nfc-acrylic-display": {
       category: "Matalinong Tabletop Solutions",
@@ -26,6 +28,17 @@ export function ProductCard({ product }: ProductCardProps) {
       description: "Isang customizable na NFC business card concept na nagbubukas ng iyong personalized digital landing page sa compatible na smartphone.",
     },
   }[product.id];
+  const isExternal = Boolean(product.externalUrl);
+  const actionLabel = isExternal
+    ? t(
+        `Visit ${product.name}`,
+        product.name === "Tapbayan Cards"
+          ? "Bisitahin ang Tapbayan Cards"
+          : "Bisitahin ang Tapbayan Pets",
+      )
+    : isComingSoon
+      ? t("Coming Soon", "Malapit na")
+      : t("Request a Quote", "Humingi ng Quote");
 
   return (
     <LocalizedContent>
@@ -53,7 +66,11 @@ export function ProductCard({ product }: ProductCardProps) {
         />
 
         <span className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#e2c994]">
-          {isComingSoon ? t("Coming Soon", "Parating Na") : t("Custom Inquiry", "Custom na Inquiry")}
+          {isComingSoon
+            ? t("Coming Soon", "Malapit na")
+            : isExternal
+              ? t("Live", "Live")
+              : t("Custom Inquiry", "Custom na Inquiry")}
         </span>
       </div>
 
@@ -101,33 +118,62 @@ export function ProductCard({ product }: ProductCardProps) {
         </ul>
 
         <div className="mt-auto pt-8">
-          <Link
-            href={
-              isComingSoon
-                ? "/contact"
-                : `/contact?product=${encodeURIComponent(product.id)}`
-            }
-            className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
-          >
-            {isComingSoon
-              ? t("Ask About This Product", "Magtanong Tungkol sa Produkto")
-              : t("Request a Quote", "Humingi ng Quote")}
-
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-4 w-4"
+          {isExternal ? (
+            <a
+              href={product.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
             >
-              <path
-                d="M5 12h14m-6-6 6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+              {actionLabel}
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M5 19 19 5M7 5h12v12"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          ) : isComingSoon ? (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] opacity-60"
+            >
+              {actionLabel}
+            </button>
+          ) : (
+            <Link
+              href={`/contact?product=${encodeURIComponent(product.id)}`}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+            >
+              {actionLabel}
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          )}
         </div>
       </div>
       </article>
