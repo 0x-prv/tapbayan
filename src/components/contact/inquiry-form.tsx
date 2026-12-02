@@ -35,7 +35,7 @@ const orderProducts = products.filter(
 );
 
 const inputClass =
-  "w-full min-h-12 rounded-control border border-[var(--border-strong)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] outline-none transition-colors focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/20 disabled:opacity-60";
+  "w-full min-h-12 rounded-control border border-[var(--border-strong)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] outline-none transition-colors focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--border-strong)]/20 disabled:opacity-60";
 
 function createInitialData(product: string): InquiryFormData {
   return {
@@ -408,13 +408,13 @@ export function InquiryForm() {
       {status === "error" && (
         <div
           role="alert"
-          className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
+          className="mt-6 rounded-xl border border-[var(--error)]/30 bg-[var(--error-surface)] p-4"
         >
-          <p className="text-sm font-medium text-red-400">
+          <p className="text-sm font-medium text-[var(--error)]">
             {t("Order Submission Failed", "Hindi Naipadala ang Order")}
           </p>
 
-          <p className="mt-2 text-sm leading-6 text-red-400">
+          <p className="mt-2 text-sm leading-6 text-[var(--error)]">
             {localizedErrorMessage}
           </p>
         </div>
@@ -423,7 +423,7 @@ export function InquiryForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-8 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-8 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-7 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting
           ? t("Sending Order...", "Ipinapadala ang Order...")

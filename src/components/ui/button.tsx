@@ -30,14 +30,14 @@ type NativeButtonProps = BaseProps &
 type ButtonProps = ButtonLinkProps | NativeButtonProps;
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--border-strong)] disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--gold)] text-[var(--on-gold)] hover:opacity-90",
+    "bg-[var(--action)] text-[var(--action-text)] hover:opacity-90",
 
   secondary:
-    "bg-[var(--foreground)] text-[var(--background)] hover:opacity-85",
+    "bg-[var(--secondary-bg)] text-[var(--secondary-text)] border border-[var(--secondary-border)] hover:opacity-85",
 
   outline:
     "border border-[var(--border-strong)] bg-transparent text-[var(--foreground)] hover:bg-[var(--surface)]",

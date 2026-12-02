@@ -152,7 +152,7 @@ export default function AboutPage() {
 
             {/* Actual About Product Image */}
             <div className="relative min-w-0">
-              <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#09251b] shadow-[0_25px_70px_rgba(0,0,0,0.12)]">
+              <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-image-card)]">
                 <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[5/4]">
                   <Image
                     src="/images/about/tapbayan-about.png"
@@ -164,11 +164,11 @@ export default function AboutPage() {
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/45 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/45 via-transparent to-transparent"
                   />
 
                   <div className="absolute bottom-0 left-0 right-0 p-5 text-center sm:p-7">
-                    <p className="text-xs font-medium text-white/90">
+                    <p className="text-xs font-medium text-[var(--foreground)]/90">
                       Product concept visualization
                     </p>
                   </div>
@@ -307,7 +307,7 @@ export default function AboutPage() {
 
             <Link
               href="/contact"
-              className="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+              className="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
             >
               Get in Touch
               <ArrowIcon />

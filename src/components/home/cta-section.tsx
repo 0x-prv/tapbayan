@@ -34,7 +34,7 @@ export function CTASection() {
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[var(--on-gold)] transition-all duration-200 hover:bg-[var(--gold-light)] sm:w-auto"
+                className="inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-all duration-200 hover:opacity-90 sm:w-auto"
               >
                 {t("Get a Custom Quote", "Humingi ng Custom na Quote")}
                 <span aria-hidden="true">↗</span>

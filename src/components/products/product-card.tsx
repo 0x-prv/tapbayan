@@ -43,7 +43,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <LocalizedContent>
       <article className="hover-lift group flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#09251b]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface)]">
         {product.image ? (
           <Image
             src={product.image}
@@ -53,8 +53,8 @@ export function ProductCard({ product }: ProductCardProps) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#174636,#071a15)] p-8 text-center">
-            <span className="text-2xl font-semibold tracking-tight text-[#e2c994]">
+          <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,var(--surface-hover),var(--background))] p-8 text-center">
+            <span className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
               Tapbayan
             </span>
           </div>
@@ -62,10 +62,10 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/30 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/30 via-transparent to-transparent"
         />
 
-        <span className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#e2c994]">
+        <span className="absolute left-5 top-5 rounded-full border border-[var(--accent)]/30 bg-[var(--background)]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent)]">
           {isComingSoon
             ? t("Coming Soon", "Malapit na")
             : isExternal
@@ -123,7 +123,7 @@ export function ProductCard({ product }: ProductCardProps) {
               href={product.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-5 py-3 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
             >
               {actionLabel}
 
@@ -147,14 +147,14 @@ export function ProductCard({ product }: ProductCardProps) {
               type="button"
               disabled
               aria-disabled="true"
-              className="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] opacity-60"
+              className="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-5 py-3 text-sm font-bold text-[var(--action-text)] opacity-60"
             >
               {actionLabel}
             </button>
           ) : (
             <Link
               href={`/contact?product=${encodeURIComponent(product.id)}`}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-5 py-3 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-5 py-3 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
             >
               {actionLabel}
 

@@ -1,6 +1,6 @@
 
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, DM_Sans } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -9,14 +9,14 @@ import { LanguageProvider } from "@/components/layout/language-provider";
 
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
   weight: "600",
   display: "swap",
@@ -89,8 +89,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#071a15" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f5ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#111a16" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8f2" },
   ],
 };
 
@@ -111,7 +111,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${dmSans.variable} ${barlowCondensed.variable} antialiased`}
+        className={`${inter.variable} ${montserrat.variable} antialiased`}
       >
         <ThemeProvider>
           <LanguageProvider>

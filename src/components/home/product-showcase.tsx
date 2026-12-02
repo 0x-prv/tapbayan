@@ -44,7 +44,7 @@ function ProductVisual() {
 
   return (
     <div className="relative min-w-0">
-      <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#0a211a] shadow-[0_25px_70px_rgba(0,0,0,0.12)]">
+      <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-image-card)]">
         <div className="relative h-[clamp(300px,82vw,380px)] max-h-[380px] w-full overflow-hidden sm:aspect-[16/10] sm:h-auto sm:max-h-[440px] lg:aspect-[5/4] lg:max-h-[520px]">
           <Image
             src="/images/products/tapbayan-product-showcase.png"
@@ -56,23 +56,23 @@ function ProductVisual() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/60 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/60 via-transparent to-transparent"
           />
 
-          <div className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/85 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#e2c994] sm:left-8 sm:top-8">
+          <div className="absolute left-5 top-5 rounded-full border border-[var(--accent)]/30 bg-[var(--background)]/85 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)] sm:left-8 sm:top-8">
             {t("Featured Product", "Tampok na Produkto")}
           </div>
 
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e2c994]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
               {t("Tapbayan Signature Collection", "Signature Collection ng Tapbayan")}
             </p>
 
-            <h3 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+            <h3 className="mt-3 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
               NFC Acrylic Tabletop Display
             </h3>
 
-            <p className="mt-2 max-w-sm text-xs leading-6 text-white/85 sm:text-sm">
+            <p className="mt-2 max-w-sm text-xs leading-6 text-[var(--foreground)]/85 sm:text-sm">
               {t("Premium NFC experiences designed for modern customer-facing spaces.", "Mga premium na NFC experience para sa mga modernong lugar na pinupuntahan ng customer.")}
             </p>
           </div>
@@ -166,7 +166,7 @@ export function ProductShowcase() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-3.5 text-center text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-7 py-3.5 text-center text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
               >
                 {t("Request a Custom Quote", "Humingi ng Custom na Quote")}
                 <ArrowIcon />

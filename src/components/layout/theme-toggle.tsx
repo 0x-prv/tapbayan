@@ -74,14 +74,14 @@ export function ThemeToggle() {
       )}
       className="
         inline-flex h-11 w-11 items-center justify-center
-        rounded-control border border-[var(--border)]
+        rounded-control border border-[var(--border-strong)]
         bg-[var(--surface)] text-[var(--foreground)]
         transition-all duration-300
         hover:border-[var(--border-strong)]
         hover:text-[var(--gold-text)]
         focus-visible:outline-2
         focus-visible:outline-offset-4
-        focus-visible:outline-[var(--gold)]
+        focus-visible:outline-[var(--border-strong)]
         disabled:cursor-default
       "
     >

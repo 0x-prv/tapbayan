@@ -107,12 +107,11 @@ export function Navbar() {
             className="
               inline-flex min-h-11 items-center
               justify-center whitespace-nowrap
-              rounded-xl bg-[var(--gold)] px-4
+              rounded-xl bg-[var(--action)] px-4
               text-[13px] font-bold
-              text-[#071a15]
+              text-[var(--action-text)]
               transition-all duration-200
-              hover:bg-[var(--gold-light)]
-              hover:shadow-[0_8px_24px_rgba(201,168,106,0.18)]
+              hover:opacity-90
             "
           >
             {t(primaryCTA.label, "Magsimula Na")}

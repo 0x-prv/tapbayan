@@ -175,7 +175,7 @@ export function MobileMenu() {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50"
+          className="fixed inset-0 z-40 bg-[var(--foreground)]/20"
           onClick={closeMenu}
           aria-hidden="true"
         />
@@ -192,7 +192,7 @@ export function MobileMenu() {
           overflow-y-auto
           border-b border-[var(--border)]
           bg-[var(--background)]
-          shadow-2xl
+          shadow-[var(--shadow-card)]
           transition-all duration-300 ease-out
           ${
             isOpen
@@ -251,8 +251,8 @@ export function MobileMenu() {
             className="
               mt-6 flex min-h-12 items-center
               justify-center rounded-control
-              bg-[var(--gold)] px-6
-              text-sm font-bold text-[#071a15]
+              bg-[var(--action)] px-6
+              text-sm font-bold text-[var(--action-text)]
               transition-opacity hover:opacity-90
             "
           >

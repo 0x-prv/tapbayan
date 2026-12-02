@@ -116,7 +116,7 @@ export function SolutionCard({
   return (
     <article className="hover-lift group flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]">
       {/* Industry image */}
-      <div className="relative aspect-[3/2] overflow-hidden bg-[#0b291f] sm:aspect-[16/10]">
+      <div className="relative aspect-[3/2] overflow-hidden bg-[var(--surface)] sm:aspect-[16/10]">
         {solution.image ? (
           <Image
             src={solution.image}
@@ -126,8 +126,8 @@ export function SolutionCard({
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#174636,#071a15)]">
-            <span className="text-2xl font-semibold text-[#e2c994]">
+          <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,var(--surface-hover),var(--background))]">
+            <span className="text-2xl font-semibold text-[var(--foreground)]">
               Tapbayan
             </span>
           </div>
@@ -135,19 +135,19 @@ export function SolutionCard({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/65 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/65 via-transparent to-transparent"
         />
 
-        <span className="absolute right-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/85 px-3 py-1.5 text-xs font-semibold tracking-widest text-[#e2c994]">
+        <span className="absolute right-5 top-5 rounded-full border border-[var(--accent)]/30 bg-[var(--background)]/85 px-3 py-1.5 text-xs font-semibold tracking-widest text-[var(--accent)]">
           {String(index + 1).padStart(2, "0")}
         </span>
 
         <div className="absolute bottom-5 left-5 right-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e2c994]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
             {t(solution.category, tagalog?.category ?? solution.category)}
           </p>
 
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-[1.75rem]">
             {t(solution.name, tagalog?.name ?? solution.name)}
           </h3>
         </div>

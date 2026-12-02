@@ -121,7 +121,7 @@ export default function ProductsPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-10 text-center">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-10 text-center shadow-[var(--shadow-card)]">
               <p className="text-[var(--muted)]">
                 Product information will be available soon.
               </p>
@@ -164,7 +164,7 @@ export default function ProductsPage() {
 
             <Link
               href="/contact"
-              className="mt-9 inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+              className="mt-9 inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
             >
               Get a Custom Quote
               <span aria-hidden="true">↗</span>

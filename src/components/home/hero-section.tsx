@@ -67,11 +67,11 @@ function NFCDisplayShowcase() {
       {/* Background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-5 rounded-[3rem] bg-[#1d6045]/15 blur-3xl"
+        className="pointer-events-none absolute -inset-5 rounded-[3rem] bg-[var(--surface-hover)]/15 blur-3xl"
       />
 
       {/* Hero image */}
-      <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#0a211a] shadow-[0_25px_80px_rgba(0,0,0,0.15)]">
+      <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-image)]">
         <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]">
           <Image
             src="/images/hero/tapbayan-hero.png"
@@ -88,16 +88,16 @@ function NFCDisplayShowcase() {
           {/* Subtle gradient for readability */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/55 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/55 via-transparent to-transparent"
           />
 
           {/* Image label */}
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e2c994]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
               Tapbayan Smart NFC Solutions
             </p>
 
-            <h2 className="mt-2 text-lg font-semibold tracking-tight text-white sm:text-xl">
+            <h2 className="mt-2 text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl">
               {t(
                 "Connect beyond the physical.",
                 "Koneksyon na higit pa sa pisikal."
@@ -125,12 +125,12 @@ export function HeroSection() {
       {/* Decorative background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[#1d6045]/20 blur-[120px]"
+        className="pointer-events-none absolute -right-32 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[var(--surface-hover)]/20 blur-[120px]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#c9a86a]/10 blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-[var(--accent)]/10 blur-[120px]"
       />
 
       <div className="container-custom hero-container grid min-w-0 items-center gap-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-[11fr_9fr] lg:gap-12 lg:py-16">
@@ -158,7 +158,7 @@ export function HeroSection() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-center text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-7 py-4 text-center text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {t(
                 "Get Your Custom NFC Solution",
@@ -170,7 +170,7 @@ export function HeroSection() {
 
             <Link
               href="/how-it-works"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-strong)] px-7 py-4 text-center text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-strong)] px-7 py-4 text-center text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)]"
             >
               {t(
                 "See How It Works",

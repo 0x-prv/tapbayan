@@ -133,7 +133,7 @@ export default function HowItWorksPage() {
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 href="#how-it-works"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
               >
                 Explore the Process
                 <ArrowIcon />
@@ -221,7 +221,7 @@ export default function HowItWorksPage() {
                 key={product.name}
                 className="flex min-w-0 flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface)]"
               >
-                <div className="relative aspect-[5/4] overflow-hidden bg-[#0b291f] sm:aspect-[16/10]">
+                <div className="relative aspect-[5/4] overflow-hidden bg-[var(--surface)] sm:aspect-[16/10]">
                   <Image
                     src={product.image}
                     alt={`${product.name} concept visualization`}
@@ -232,10 +232,10 @@ export default function HowItWorksPage() {
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a15]/35 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/35 via-transparent to-transparent"
                   />
 
-                  <span className="absolute left-5 top-5 rounded-full border border-[#c9a86a]/30 bg-[#071a15]/90 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#e2c994]">
+                  <span className="absolute left-5 top-5 rounded-full border border-[var(--accent)]/30 bg-[var(--background)]/90 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--accent)]">
                     {product.category}
                   </span>
                 </div>
@@ -319,7 +319,7 @@ export default function HowItWorksPage() {
             {destinations.map((destination) => (
               <article
                 key={destination.number}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-[var(--shadow-card)]"
               >
                 <span className="text-xs font-bold tracking-[0.16em] text-[var(--gold)]">
                   {destination.number}
@@ -366,7 +366,7 @@ export default function HowItWorksPage() {
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
               >
                 Request a Quote
                 <ArrowIcon />

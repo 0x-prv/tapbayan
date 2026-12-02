@@ -60,7 +60,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               {t(product.description, tagalogDescription)}
             </p>
 
-            <div className="mt-9 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+            <div className="mt-9 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
               <h3 className="text-lg font-semibold text-[var(--foreground)]">
                 {t("Custom-Made for Your Brand", "Custom para sa Iyong Brand")}
               </h3>
@@ -100,7 +100,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               {product.features.map((feature, index) => (
                 <article
                   key={feature.title}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]"
                 >
                   <span className="text-xs font-bold tracking-[0.15em] text-[var(--gold)]">
                     {String(index + 1).padStart(2, "0")}
@@ -186,7 +186,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               type="button"
               disabled
               aria-disabled="true"
-              className="inline-flex min-h-13 shrink-0 cursor-not-allowed items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[#071a15] opacity-60"
+              className="inline-flex min-h-13 shrink-0 cursor-not-allowed items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-7 py-4 text-sm font-bold text-[var(--action-text)] opacity-60"
             >
               {isComingSoon ? t("Coming Soon", "Malapit na") : t("Request a Quote", "Humingi ng Quote")}
               <span aria-hidden="true">↗</span>

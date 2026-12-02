@@ -10,7 +10,7 @@
  * Combines conditional CSS class names.
  *
  * Example:
- * cn("rounded-xl", isActive && "bg-green-500")
+ * cn("rounded-xl", isActive && "bg-[var(--action)]")
  */
 export function cn(
   ...classes: Array<string | false | null | undefined>

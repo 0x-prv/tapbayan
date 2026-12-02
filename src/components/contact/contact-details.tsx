@@ -59,7 +59,7 @@ export function ContactDetails() {
         {contactOptions.map((option) => (
           <article
             key={option.number}
-            className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--gold)]/40 sm:p-7"
+            className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--gold)]/40 sm:p-7"
           >
             <div className="flex items-start gap-5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--gold)]/25 bg-[var(--background-soft)] text-xs font-bold text-[var(--gold)]">

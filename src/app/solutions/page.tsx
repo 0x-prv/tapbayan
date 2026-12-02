@@ -67,7 +67,7 @@ export default function SolutionsPage() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="#industries"
-                className="inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+                className="inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
               >
                 Explore Solutions
                 <span aria-hidden="true">↓</span>
@@ -190,7 +190,7 @@ export default function SolutionsPage() {
               ].map((destination) => (
                 <article
                   key={destination.number}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-[var(--shadow-card)]"
                 >
                   <span className="text-xs font-bold tracking-[0.16em] text-[var(--gold)]">
                     {destination.number}
@@ -233,7 +233,7 @@ export default function SolutionsPage() {
 
             <Link
               href="/contact"
-              className="mt-9 inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[var(--gold)] px-8 py-4 text-sm font-bold text-[#071a15] transition-opacity hover:opacity-90"
+              className="mt-9 inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[var(--action)] px-8 py-4 text-sm font-bold text-[var(--action-text)] transition-opacity hover:opacity-90"
             >
               Request a Custom Solution
               <span aria-hidden="true">↗</span>

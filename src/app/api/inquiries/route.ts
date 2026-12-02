@@ -223,15 +223,15 @@ export async function POST(request: Request) {
       value.replace(/[\r\n]+/g, " ").trim();
 
     const html = `
-      <div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#17251f">
-        <div style="background:#071a15;padding:28px;border-radius:12px 12px 0 0">
-          <h1 style="color:#c9a86a;margin:0">TAPBAYAN</h1>
+      <div style="font-family:Inter,'Segoe UI',Arial,sans-serif;max-width:640px;margin:auto;color:#202823">
+        <div style="background:#111a16;padding:28px;border-radius:12px 12px 0 0">
+          <h1 style="color:#e2c765;margin:0">TAPBAYAN</h1>
           <p style="color:#ffffff;margin:8px 0 0">
             New Tapbayan Order
           </p>
         </div>
 
-        <div style="padding:28px;border:1px solid #e5e7eb">
+        <div style="padding:28px;border:1px solid #dce3dc">
           <h2>Order Details</h2>
 
           <p><strong>Product:</strong> ${safe(productName)}</p>

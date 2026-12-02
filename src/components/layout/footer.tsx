@@ -75,8 +75,8 @@ export function Footer() {
                 className="
                   inline-flex min-h-11 items-center
                   justify-center gap-2 rounded-xl
-                  bg-[var(--gold)] px-6
-                  text-sm font-bold text-[#071a15]
+                  bg-[var(--action)] px-6
+                  text-sm font-bold text-[var(--action-text)]
                   transition-opacity duration-200
                   hover:opacity-90
                   focus-visible:outline-2
@@ -133,7 +133,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
+            <h2 className="text-sm font-bold tracking-[0.14em] text-[var(--foreground)]">
               {t("Explore", "Tuklasin")}
             </h2>
 
@@ -162,7 +162,7 @@ export function Footer() {
               </ul>
             </nav>
 
-            <h2 className="mt-8 text-sm font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
+            <h2 className="mt-8 text-sm font-bold tracking-[0.14em] text-[var(--foreground)]">
               Tapbayan Apps
             </h2>
 
@@ -196,7 +196,7 @@ export function Footer() {
 
           {/* Solutions */}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
+            <h2 className="text-sm font-bold tracking-[0.14em] text-[var(--foreground)]">
               {t("Solutions", "Mga Solusyon")}
             </h2>
 
@@ -232,11 +232,11 @@ export function Footer() {
             md:text-left
           "
         >
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-[var(--subtle)]">
   © 2026 Tapbayan. {t("All rights reserved.", "Nakalaan ang lahat ng karapatan.")}
 </p>
 
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-[var(--subtle)]">
             {t("Designed for smarter business connections.", "Dinisenyo para sa mas matalinong koneksyon sa negosyo.")}
           </p>
         </div>

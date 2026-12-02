@@ -12,7 +12,7 @@ export function LanguageSwitcher({
 
   return (
     <div
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-current/15 p-1 font-semibold ${
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-strong)] p-1 font-semibold ${
         compact ? "text-[10px]" : "text-xs"
       }`}
       role="group"
@@ -27,8 +27,8 @@ export function LanguageSwitcher({
           compact ? "px-2 py-1" : "px-2.5 py-1.5"
         } ${
           language === "en"
-            ? "bg-[#d4af37] text-[#071a15]"
-            : "opacity-60 hover:opacity-100"
+            ? "bg-[var(--action)] text-[var(--action-text)]"
+            : "opacity-75 hover:opacity-100"
         }`}
       >
         EN
@@ -50,8 +50,8 @@ export function LanguageSwitcher({
           compact ? "px-2 py-1" : "px-2.5 py-1.5"
         } ${
           language === "tl"
-            ? "bg-[#d4af37] text-[#071a15]"
-            : "opacity-60 hover:opacity-100"
+            ? "bg-[var(--action)] text-[var(--action-text)]"
+            : "opacity-75 hover:opacity-100"
         }`}
       >
         TL
