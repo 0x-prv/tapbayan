@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useTheme } from "@/components/layout/theme-provider";
 import { useLanguage } from "@/components/layout/language-provider";
 
 type BrandLogoProps = {
@@ -14,13 +13,7 @@ export function BrandLogo({
   showTagline = false,
   className = "",
 }: BrandLogoProps) {
-  const { theme } = useTheme();
   const { t } = useLanguage();
-
-  const logoSrc =
-    theme === "light"
-      ? "/images/brand/tapbayan-logo-light.png"
-      : "/images/brand/tapbayan-logo-horizontal.png";
 
   return (
     <Link
@@ -29,13 +22,31 @@ export function BrandLogo({
       className={`inline-flex min-w-0 max-w-full items-center ${className}`}
     >
       <Image
-        src={logoSrc}
-        alt={t("Tapbayan — Smart NFC Solutions", "Tapbayan — Matalinong NFC Solutions")}
-        width={2048}
-        height={768}
+        src="/images/brand/tapbayan-logo-dark.png"
+        alt={t(
+          "Tapbayan — Smart NFC Solutions",
+          "Tapbayan — Matalinong NFC Solutions"
+        )}
+        width={660}
+        height={503}
         priority={!showTagline}
-        sizes="(max-width: 640px) 150px, 190px"
-        className="block h-auto w-[150px] max-w-full object-contain max-[374px]:w-[120px] sm:w-[190px]"
+        sizes={showTagline ? "120px" : "64px"}
+        className={`theme-logo theme-logo-dark ${
+          showTagline ? "theme-logo-footer" : "theme-logo-header"
+        }`}
+      />
+
+      <Image
+        src="/images/brand/tapbayan-logo-light.png"
+        alt=""
+        aria-hidden="true"
+        width={660}
+        height={503}
+        priority={!showTagline}
+        sizes={showTagline ? "120px" : "64px"}
+        className={`theme-logo theme-logo-light ${
+          showTagline ? "theme-logo-footer" : "theme-logo-header"
+        }`}
       />
 
       {showTagline && (

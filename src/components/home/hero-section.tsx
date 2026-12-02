@@ -1,10 +1,10 @@
 
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
 import { useLanguage } from "@/components/layout/language-provider";
+import { PhoneMockup } from "./phone-mockup";
 
 const heroFeatures = [
   {
@@ -56,64 +56,6 @@ function CheckIcon() {
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-function NFCDisplayShowcase() {
-  const { t } = useLanguage();
-
-  return (
-    <div className="relative min-w-0 lg:w-full">
-      {/* Background glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-5 rounded-[3rem] bg-[var(--surface-hover)]/15 blur-3xl"
-      />
-
-      {/* Hero image */}
-      <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-image)]">
-        <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]">
-          <Image
-            src="/images/hero/tapbayan-hero.png"
-            alt={t(
-              "Tapbayan NFC acrylic display and smartphone showcasing a premium smart business connection experience",
-              "Tapbayan NFC acrylic display at smartphone para sa mas madaling digital na koneksyon ng negosyo"
-            )}
-            fill
-            priority
-            sizes="(max-width: 1023px) 100vw, 45vw"
-            className="object-cover object-center"
-          />
-
-          {/* Subtle gradient for readability */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--background)]/55 via-transparent to-transparent"
-          />
-
-          {/* Image label */}
-          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
-              Tapbayan Smart NFC Solutions
-            </p>
-
-            <h2 className="mt-2 text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl">
-              {t(
-                "Connect beyond the physical.",
-                "Koneksyon na higit pa sa pisikal."
-              )}
-            </h2>
-          </div>
-        </div>
-      </div>
-
-      <p className="mt-4 text-center text-xs leading-6 text-[var(--muted)]">
-        {t(
-          "Product concept visualization. Final customization subject to confirmation.",
-          "Halimbawang disenyo ng produkto. Ang pinal na disenyo ay depende sa napagkasunduan."
-        )}
-      </p>
-    </div>
   );
 }
 
@@ -194,8 +136,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Hero image */}
-        <NFCDisplayShowcase />
+        {/* Right: Sample digital card */}
+        <PhoneMockup
+          caption={t(
+            "Sample Tapbayan digital card. Names and details are for illustration.",
+            "Sample na Tapbayan digital card. Para sa ilustrasyon ang mga pangalan at detalye."
+          )}
+        />
       </div>
     </section>
   );
